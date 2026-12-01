@@ -38,6 +38,10 @@ export class Api {
         return this.http.put('/api/defect-classes/' + id, input, this.options())
     }
 
+    deleteClass(id: number) {
+        return this.http.delete<void>('/api/defect-classes/' + id, this.options());
+    }
+
     handleError(err: HttpErrorResponse): string {
         if (err.status === 401) {
             this.auth.logout();

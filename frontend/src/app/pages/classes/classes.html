@@ -44,7 +44,10 @@
                 <td>{{ item.description }}</td>
                 <td [class.critical]="item.severityLevel >= 8">{{ item.severityLevel }}</td>
                 @if (auth.isAdmin()) {
-                    <td><a mat-button routerLink="/classes/{{ item.id }}/edit">Изменить</a></td>
+                    <td>
+                        <a mat-button routerLink="/classes/{{ item.id }}/edit">Изменить</a>
+                        <button mat-button type="button" [disabled]="deleting()" (click)="deleteClass(item)">Удалить</button>
+                    </td>
                 }
             </tr>
         }
@@ -64,6 +67,7 @@
                 @if (auth.isAdmin()) {
                     <mat-card-actions>
                         <a mat-button routerLink="/classes/{{ item.id }}/edit">Изменить</a>
+                        <button mat-button type="button" [disabled]="deleting()" (click)="deleteClass(item)">Удалить</button>
                     </mat-card-actions>
                 }
             </mat-card>

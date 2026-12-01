@@ -23,6 +23,7 @@ export class Classes implements OnInit {
   all: DefectClass[] = [];
   classes = signal<DefectClass[]>([]);
   error = signal('');
+  deleting = signal(false);
   view = 'table';
   search = '';
   onlyCritical = false;
@@ -48,6 +49,27 @@ export class Classes implements OnInit {
     });
 
     this.classes.set(list);
+  }
+
+  deleteClass(item: DefectClass) {
+    if (this.deleting() || !window.confirm('Удалить класс "' + item.name + '"?')) {
+      return
+    }
+
+    this.error.set('');
+    this.deleting.set(true);
+
+    this.api.deleteClass(item.id).subscribe({
+      next: () => {
+        this.all = this.all.filter(row => row.id !== item.id);
+        this.applyFilter();
+        this.deleting.set(false);
+      },
+      error: (err) => {
+        this.error.set(this.api.handleError(err));
+        this.deleting.set(false);
+      }
+    });
   }
 
   onSort(sort: Sort) {
