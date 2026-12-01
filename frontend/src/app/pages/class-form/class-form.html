@@ -1,9 +1,12 @@
 <mat-card class="form-card">
     <mat-card-header>
-        <mat-card-title>Новый класс дефекта</mat-card-title>
+        <mat-card-title>{{ id ? 'Изменение класса' : 'Новый класс дефекта' }}</mat-card-title>
     </mat-card-header>
 
     <mat-card-content>
+        @if (loading()) {
+            <p>Загрузка...</p>
+        }
         <form #form="ngForm" (ngSubmit)="save()">
             <mat-form-field>
                 <mat-label>Код</mat-label>
@@ -34,7 +37,7 @@
             }
 
             <div class="buttons">
-                <button mat-flat-button type="submit" [disabled]="form.invalid || saving()">Сохранить</button>
+                <button mat-flat-button type="submit" [disabled]="form.invalid || saving() || loading()">Сохранить</button>
                 <a mat-button routerLink="/classes">Отмена</a>
             </div>
         </form>

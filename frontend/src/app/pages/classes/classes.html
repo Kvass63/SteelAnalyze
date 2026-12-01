@@ -32,6 +32,9 @@
             <th mat-sort-header="code">Код</th>
             <th>Описание</th>
             <th mat-sort-header="severityLevel">Опасность</th>
+            @if (auth.isAdmin()) {
+                <th></th>
+            }
         </tr>
 
         @for (item of classes(); track item.id) {
@@ -40,6 +43,9 @@
                 <td>{{ item.code }}</td>
                 <td>{{ item.description }}</td>
                 <td [class.critical]="item.severityLevel >= 8">{{ item.severityLevel }}</td>
+                @if (auth.isAdmin()) {
+                    <td><a mat-button routerLink="/classes/{{ item.id }}/edit">Изменить</a></td>
+                }
             </tr>
         }
     </table>
@@ -55,6 +61,11 @@
                     <p>{{ item.description }}</p>
                     <p [class.critical]="item.severityLevel >= 8">Опасность: {{ item.severityLevel }}</p>
                 </mat-card-content>
+                @if (auth.isAdmin()) {
+                    <mat-card-actions>
+                        <a mat-button routerLink="/classes/{{ item.id }}/edit">Изменить</a>
+                    </mat-card-actions>
+                }
             </mat-card>
         }
     </div>

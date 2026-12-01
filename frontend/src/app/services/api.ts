@@ -30,6 +30,14 @@ export class Api {
         return this.http.post<DefectClass>('/api/defect-classes', input, this.options())
     }
 
+    getClass(id: number) {
+        return this.http.get<DefectClass>('/api/defect-classes/' + id, this.options())
+    }
+
+    updateClass(id: number, input: DefectClassInput) {
+        return this.http.put('/api/defect-classes/' + id, input, this.options())
+    }
+
     handleError(err: HttpErrorResponse): string {
         if (err.status === 401) {
             this.auth.logout();
