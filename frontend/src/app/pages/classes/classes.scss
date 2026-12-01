@@ -17,3 +17,19 @@ th, td {
     text-align: left;
     border-bottom: 1px solid #ddd;
 }
+
+.views {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.active {
+    background: rgba(0, 0, 0, 0.08);
+}
+
+.cards {
+    display: grid;
+    gap: 16px;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+}

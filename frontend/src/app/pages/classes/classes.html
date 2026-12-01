@@ -4,20 +4,42 @@
     <p class="error">{{ error() }}</p>
 }
 
-<table matSort (matSortChange)="onSort($event)" matSortDisableClear>
-    <tr>
-        <th mat-sort-header="name">Название</th>
-        <th mat-sort-header="code">Код</th>
-        <th>Описание</th>
-        <th mat-sort-header="severityLevel">Опасность</th>
-    </tr>
+<div class="views">
+    <button mat-stroked-button [class.active]="view === 'table'" (click)="view = 'table'">Таблица</button>
+    <button mat-stroked-button [class.active]="view === 'cards'" (click)="view = 'cards'">Карточки</button>
+</div>
 
-    @for (item of classes(); track item.id) {
+@if (view === 'table') {
+    <table matSort (matSortChange)="onSort($event)" matSortDisableClear>
         <tr>
-            <td>{{ item.name }}</td>
-            <td>{{ item.code }}</td>
-            <td>{{ item.description }}</td>
-            <td [class.critical]="item.severityLevel >= 8">{{ item.severityLevel }}</td>
+            <th mat-sort-header="name">Название</th>
+            <th mat-sort-header="code">Код</th>
+            <th>Описание</th>
+            <th mat-sort-header="severityLevel">Опасность</th>
         </tr>
-    }
-</table>
+
+        @for (item of classes(); track item.id) {
+            <tr>
+                <td>{{ item.name }}</td>
+                <td>{{ item.code }}</td>
+                <td>{{ item.description }}</td>
+                <td [class.critical]="item.severityLevel >= 8">{{ item.severityLevel }}</td>
+            </tr>
+        }
+    </table>
+} @else {
+    <div class="cards">
+        @for (item of classes(); track item.id) {
+            <mat-card>
+                <mat-card-header>
+                    <mat-card-title>{{ item.name }}</mat-card-title>
+                    <mat-card-subtitle>{{ item.code }}</mat-card-subtitle>
+                </mat-card-header>
+                <mat-card-content>
+                    <p>{{ item.description }}</p>
+                    <p [class.critical]="item.severityLevel >= 8">Опасность: {{ item.severityLevel }}</p>
+                </mat-card-content>
+            </mat-card>
+        }
+    </div>
+}

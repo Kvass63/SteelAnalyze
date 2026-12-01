@@ -1,9 +1,11 @@
 import { Component, OnInit, inject, signal } from '@angular/core';
 import { MatSortModule, Sort } from '@angular/material/sort';
 import { Api, DefectClass  } from '../../services/api'
+import { MatButtonModule } from '@angular/material/button';
+import { MatCardModule } from '@angular/material/card';
 
 @Component({
-  imports: [MatSortModule],
+  imports: [MatSortModule, MatButtonModule, MatCardModule],
   selector: 'app-classes',
   styleUrl: './classes.scss',
   templateUrl: './classes.html',
@@ -13,6 +15,7 @@ export class Classes implements OnInit {
 
   classes = signal<DefectClass[]>([]);
   error = signal('');
+  view = 'table';
 
 
   ngOnInit() {
