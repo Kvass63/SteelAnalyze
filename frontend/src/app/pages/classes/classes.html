@@ -9,6 +9,19 @@
     <button mat-stroked-button [class.active]="view === 'cards'" (click)="view = 'cards'">Карточки</button>
 </div>
 
+<div class="filters">
+    <mat-form-field class="search">
+        <mat-label>Поиск по названию или коду</mat-label>
+        <input matInput [(ngModel)]="search" (ngModelChange)="applyFilter()">
+    </mat-form-field>
+
+    <mat-checkbox [(ngModel)]="onlyCritical" (ngModelChange)="applyFilter()">Только критические</mat-checkbox>
+</div>
+
+@if (classes().length === 0 && !error()) {
+    <p>Ничего не найдено</p>
+}
+
 @if (view === 'table') {
     <table matSort (matSortChange)="onSort($event)" matSortDisableClear>
         <tr>

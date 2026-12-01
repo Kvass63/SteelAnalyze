@@ -3,30 +3,52 @@ import { MatSortModule, Sort } from '@angular/material/sort';
 import { Api, DefectClass  } from '../../services/api'
 import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
+import { FormsModule } from '@angular/forms';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatInputModule } from '@angular/material/input';
+import { MatCheckboxModule } from '@angular/material/checkbox';
 
 @Component({
-  imports: [MatSortModule, MatButtonModule, MatCardModule],
+  imports: [MatSortModule, MatButtonModule, MatCardModule, FormsModule, MatFormFieldModule, MatInputModule, MatCheckboxModule],
   selector: 'app-classes',
   styleUrl: './classes.scss',
   templateUrl: './classes.html',
 })
 export class Classes implements OnInit {
   private api = inject(Api);
-
+  
+  all: DefectClass[] = [];
   classes = signal<DefectClass[]>([]);
   error = signal('');
   view = 'table';
+  search = '';
+  onlyCritical = false;
 
 
   ngOnInit() {
     this.api.getClasses().subscribe({
-      next: (list) => this.classes.set(list),
+      next: (list) => {
+        this.all = list;
+        this.applyFilter();
+      },
       error: (err) => this.error.set(this.api.handleError(err))
     });
   }
 
+  applyFilter() {
+    const text = this.search.trim().toLowerCase();
+
+    const list = this.all.filter(item => {
+      const found = item.name.toLowerCase().includes(text) || item.code.toLowerCase().includes(text);
+      const criticalOk = !this.onlyCritical || item.severityLevel >= 8;
+      return found && criticalOk;
+    });
+
+    this.classes.set(list);
+  }
+
   onSort(sort: Sort) {
-    const list = [...this.classes()]
+    const list = [...this.all];
     if (sort.active === 'name') {
       list.sort((a, b) => a.name.localeCompare(b.name))
     }
@@ -43,6 +65,7 @@ export class Classes implements OnInit {
       list.reverse();
     }
 
-    this.classes.set(list);
+    this.all = list;
+    this.applyFilter();
   }
 }
