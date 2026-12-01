@@ -7,15 +7,18 @@ import { FormsModule } from '@angular/forms';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatCheckboxModule } from '@angular/material/checkbox';
+import { RouterLink } from '@angular/router';
+import { Auth } from '../../services/auth';
 
 @Component({
-  imports: [MatSortModule, MatButtonModule, MatCardModule, FormsModule, MatFormFieldModule, MatInputModule, MatCheckboxModule],
+  imports: [RouterLink, MatSortModule, MatButtonModule, MatCardModule, FormsModule, MatFormFieldModule, MatInputModule, MatCheckboxModule],
   selector: 'app-classes',
   styleUrl: './classes.scss',
   templateUrl: './classes.html',
 })
 export class Classes implements OnInit {
   private api = inject(Api);
+  auth = inject(Auth);
   
   all: DefectClass[] = [];
   classes = signal<DefectClass[]>([]);

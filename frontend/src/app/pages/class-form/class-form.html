@@ -1,1 +1,42 @@
-<p>class-form works!</p>
+<mat-card class="form-card">
+    <mat-card-header>
+        <mat-card-title>Новый класс дефекта</mat-card-title>
+    </mat-card-header>
+
+    <mat-card-content>
+        <form #form="ngForm" (ngSubmit)="save()">
+            <mat-form-field>
+                <mat-label>Код</mat-label>
+                <input matInput name="code" [(ngModel)]="code" required pattern="^[a-z0-9_]+$">
+                <mat-hint>Например: crack, roll_mark</mat-hint>
+                <mat-error>Только строчные латинские буквы, цифры и _</mat-error>
+            </mat-form-field>
+
+             <mat-form-field>
+                <mat-label>Название</mat-label>
+                <input matInput name="name" [(ngModel)]="name" required>
+                <mat-error>Введите название</mat-error>
+            </mat-form-field>
+
+            <mat-form-field>
+                <mat-label>Описание</mat-label>
+                <textarea matInput name="description" [(ngModel)]="description" rows="3"></textarea>
+            </mat-form-field>
+
+            <mat-form-field>
+                <mat-label>Опасность (1–10)</mat-label>
+                <input matInput type="number" name="severityLevel" [(ngModel)]="severityLevel" required min="1" max="10">
+                <mat-error>Число от 1 до 10</mat-error>
+            </mat-form-field>
+
+            @if (error()) {
+                <p class="error">{{ error() }}</p>
+            }
+
+            <div class="buttons">
+                <button mat-flat-button type="submit" [disabled]="form.invalid || saving()">Сохранить</button>
+                <a mat-button routerLink="/classes">Отмена</a>
+            </div>
+        </form>
+    </mat-card-content>
+</mat-card>

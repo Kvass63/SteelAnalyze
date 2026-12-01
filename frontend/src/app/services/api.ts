@@ -10,6 +10,13 @@ export interface DefectClass {
     severityLevel: number;
 }
 
+export interface DefectClassInput {
+    code: string;
+    name: string;
+    description: string;
+    severityLevel: number;
+}
+
 @Service()
 export class Api {
     private http = inject(HttpClient);
@@ -17,6 +24,10 @@ export class Api {
 
     getClasses() {
         return this.http.get<DefectClass[]>('/api/defect-classes', this.options());
+    }
+
+    createClass(input: DefectClassInput) {
+        return this.http.post<DefectClass>('/api/defect-classes', input, this.options())
     }
 
     handleError(err: HttpErrorResponse): string {

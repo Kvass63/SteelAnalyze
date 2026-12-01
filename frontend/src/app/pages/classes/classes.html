@@ -7,6 +7,9 @@
 <div class="views">
     <button mat-stroked-button [class.active]="view === 'table'" (click)="view = 'table'">Таблица</button>
     <button mat-stroked-button [class.active]="view === 'cards'" (click)="view = 'cards'">Карточки</button>
+    @if (auth.isAdmin()) {
+        <a mat-flat-button class="add" routerLink="/classes/new">Добавить класс</a>
+    }
 </div>
 
 <div class="filters">
