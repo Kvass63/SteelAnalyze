@@ -44,4 +44,24 @@ export class Inspect {
       }
     });
   }
+
+  verdictText(verdict: string) {
+    if (verdict === 'Rejected') {
+      return 'Брак';
+    }
+    if (verdict === 'AcceptedWithRemark') {
+      return 'Годен с замечанием';
+    }
+    return 'На ручную проверку';
+  }
+
+  zoneText(zone: string) {
+    if (zone === 'Green') {
+      return 'зелёная - сеть уверена';
+    }
+    if (zone === 'Yellow') {
+      return 'жёлтая - есть сомнения';
+    }
+    return 'красная - сеть не уверена';
+  }
 }

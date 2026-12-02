@@ -23,13 +23,18 @@
             </mat-card-header>
             <mat-card-content>
                 @if (result(); as r) {
-                    <p>Файл: {{ r.originalFileName }}</p>
-                    <p>Дефект: {{ r.predictedClassName }} ({{ r.predictedClassCode }})</p>
-                    <p>Опасность: {{ r.severityLevel }}</p>
-                    <p>Сходство: {{ r.similarity }}</p>
+                    <p class="verdict" [class.green]="r.verdict === 'AcceptedWithRemark'" [class.yellow]="r.verdict === 'ManualReview'" [class.red]="r.verdict === 'Rejected'">Вердикт: {{ verdictText(r.verdict) }}</p>
+                    <p>Дефект: <b>{{ r.predictedClassName }}</b> ({{ r.predictedClassCode }})</p>
+                    <p>Опасность: <span [class.red]="r.severityLevel >= 8">{{ r.severityLevel }} из 10</span></p>
+                    <p>Сходство с эталоном: {{ (r.similarity * 100).toFixed(1) }} %</p>
                     <p>Голосов соседей: {{ r.neighborVotes }} из 5</p>
-                    <p>Зона: {{ r.zone }}</p>
-                    <p>Вердикт: {{ r.verdict }}</p>
+                    <p>Зона:
+                        <span [class.green]="r.zone === 'Green'" [class.yellow]="r.zone === 'Yellow'" [class.red]="r.zone === 'Red'">
+                            {{ zoneText(r.zone) }}
+                        </span>
+                    </p>
+                    <p class="hint">Файл: {{ r.originalFileName }}</p>
+                    
                 } @else if (error()) {
                     <p class="error">{{ error() }}</p>
                 } @else if (sending()) {
