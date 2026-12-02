@@ -10,7 +10,7 @@ import { Api, Inspection } from '../../services/api';
   templateUrl: './inspect.html',
 })
 export class Inspect {
-  private api = inject(Api);
+  api = inject(Api);
 
   file: File | null = null;
   result = signal<Inspection | null>(null);
@@ -43,25 +43,5 @@ export class Inspect {
         this.sending.set(false);
       }
     });
-  }
-
-  verdictText(verdict: string) {
-    if (verdict === 'Rejected') {
-      return 'Брак';
-    }
-    if (verdict === 'AcceptedWithRemark') {
-      return 'Годен с замечанием';
-    }
-    return 'На ручную проверку';
-  }
-
-  zoneText(zone: string) {
-    if (zone === 'Green') {
-      return 'зелёная - сеть уверена';
-    }
-    if (zone === 'Yellow') {
-      return 'жёлтая - есть сомнения';
-    }
-    return 'красная - сеть не уверена';
   }
 }

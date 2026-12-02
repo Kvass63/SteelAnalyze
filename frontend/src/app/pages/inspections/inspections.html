@@ -1,1 +1,37 @@
-<p>inspections works!</p>
+<h1>Журнал проверок</h1>
+
+@if (error()) {
+    <p class="error">{{ error() }}</p>
+}
+
+@if (loading()) {
+    <p>Загрузка...</p>
+} @else if (inspections().length === 0 && !error()) {
+    <p>Проверок не было</p>
+} @else if (inspections().length > 0) {
+    <table>
+        <tr>
+            <th>Дата и время</th>
+            <th>Файл</th>
+            <th>Дефект</th>
+            <th>Опасность</th>
+            <th>Сходство</th>
+            <th>Вердикт</th>
+            <th>Оператор</th>
+        </tr>
+
+        @for (item of inspections(); track item.id) {
+            <tr>
+                <td>{{ item.inspectedAt | date: 'dd.MM.yyyy HH:mm' }}</td>
+                <td>{{ item.originalFileName }}</td>
+                <td>{{ item.predictedClassName }}</td>
+                <td [class.red]="item.severityLevel >= 8">{{ item.severityLevel }}</td>
+                <td>{{ (item.similarity * 100).toFixed(1) }} %</td>
+                <td [class.green]="item.verdict === 'AcceptedWithRemark'" [class.yellow]="item.verdict === 'ManualReview'" [class.red]="item.verdict === 'Rejected'">
+                    {{ api.verdictText(item.verdict) }}
+                </td>
+                <td>{{ item.operator }}</td>
+            </tr>
+        }
+    </table>
+}

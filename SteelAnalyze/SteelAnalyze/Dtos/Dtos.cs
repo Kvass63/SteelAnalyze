@@ -93,7 +93,7 @@ namespace SteelAnalyze.Dtos
         public static InspectionDto From(Inspection i) => new(
             i.Id,
             i.OriginalFileName,
-            i.InspectedAt,
+            DateTime.SpecifyKind(i.InspectedAt, DateTimeKind.Utc),
             i.Operator!.Username,
             i.PredictedClassId,
             i.PredictedClass!.Code,

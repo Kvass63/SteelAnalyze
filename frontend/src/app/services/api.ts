@@ -20,6 +20,8 @@ export interface DefectClassInput {
 export interface Inspection {
     id: number;
     originalFileName: string;
+    inspectedAt: string;
+    operator: string;
     predictedClassCode: string;
     predictedClassName: string;
     severityLevel: number;
@@ -58,6 +60,30 @@ export class Api {
         const form = new FormData();
         form.append('image', file);
         return this.http.post<Inspection>('/api/inspections', form, this.options());
+    }
+
+    getInspections() {
+        return this.http.get<Inspection[]>('/api/inspections', this.options())
+    }
+
+    verdictText(verdict: string) {
+        if (verdict === 'Rejected') {
+            return 'Брак';
+        }
+        if (verdict === 'AcceptedWithRemark') {
+            return 'Годен с замечанием';
+        }
+        return 'На ручную проверку';
+    }
+
+    zoneText(zone: string) {
+        if (zone === 'Green') {
+            return 'зелёная — сеть уверена';
+        }
+        if (zone === 'Yellow') {
+            return 'жёлтая — есть сомнения';
+        }
+        return 'красная — сеть не уверена';
     }
 
     handleError(err: HttpErrorResponse): string {
