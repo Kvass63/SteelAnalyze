@@ -53,7 +53,7 @@ export class Classes implements OnInit {
 
   deleteClass(item: DefectClass) {
     if (this.deleting() || !window.confirm('Удалить класс "' + item.name + '"?')) {
-      return
+      return;
     }
 
     this.error.set('');

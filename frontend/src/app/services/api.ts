@@ -17,6 +17,18 @@ export interface DefectClassInput {
     severityLevel: number;
 }
 
+export interface Inspection {
+    id: number;
+    originalFileName: string;
+    predictedClassCode: string;
+    predictedClassName: string;
+    severityLevel: number;
+    similarity: number;
+    neighborVotes: number;
+    zone: string;
+    verdict: string;
+}
+
 @Service()
 export class Api {
     private http = inject(HttpClient);
@@ -40,6 +52,12 @@ export class Api {
 
     deleteClass(id: number) {
         return this.http.delete<void>('/api/defect-classes/' + id, this.options());
+    }
+
+    inspect(file: File) {
+        const form = new FormData();
+        form.append('image', file);
+        return this.http.post<Inspection>('/api/inspections', form, this.options());
     }
 
     handleError(err: HttpErrorResponse): string {
