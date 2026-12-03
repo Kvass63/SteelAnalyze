@@ -22,19 +22,17 @@ export class Login {
   error = signal('');
   loading = signal(false);
 
-  submit() {
+  async submit() {
     this.error.set('');
     this.loading.set(true);
 
-    this.auth.login(this.username, this.password).subscribe({
-      next: (user) => {
-        this.auth.saveUser(user);
-        this.router.navigateByUrl('/inspect');
-      },
-      error: (err) => {
-        this.loading.set(false);
-        this.error.set(err.status === 401 ? 'Неверный логин или пароль' : 'Сервер недоступен');
-      }
-    })
+    try {
+      const user = await this.auth.login(this.username, this.password);
+      this.auth.saveUser(user);
+      this.router.navigateByUrl('/inspect');
+    } catch (err: any) {
+      this.loading.set(false);
+      this.error.set(err.status === 401 ? 'Неверный логин или пароль' : 'Сервер недоступен');
+    }
   }
 }

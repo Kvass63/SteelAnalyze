@@ -12,15 +12,22 @@ namespace SteelAnalyze.Services
     {
         private readonly ApplicationDbContext _db;
         private readonly JwtSettings _jwt;
+        private readonly LoginEncryption _encryption;
 
-        public AuthService(ApplicationDbContext db, IOptions<JwtSettings> jwt)
+        public AuthService(ApplicationDbContext db, IOptions<JwtSettings> jwt, LoginEncryption encryption)
         {
             _db = db;
             _jwt = jwt.Value;
+            _encryption = encryption;
         }
 
-        public ServiceResult<LoginResponse> Login(string username, string password)
+        public PublicKeyResponse GetPublicKey() => new(_encryption.GetPublicKey());
+
+        public ServiceResult<LoginResponse> Login(string username, string encryptedPassword)
         {
+            var password = _encryption.Decrypt(encryptedPassword);
+            if (password == null) return ServiceError.InvalidCredentials();
+
             var user = _db.Users.FirstOrDefault(u => u.Username == username);
             if (user == null || !user.VerifyPassword(password)) return ServiceError.InvalidCredentials();
 

@@ -29,7 +29,7 @@
                     <p>Сходство с эталоном: {{ (r.similarity * 100).toFixed(1) }} %</p>
                     <p>Голосов соседей: {{ r.neighborVotes }} из 5</p>
                     <p>Зона:
-                        <span [class.green]="r.zone === 'Green'" [class.yellow]="r.zone === 'Yellow'" [class.red]="r.zone === 'Red'">
+                        <span [class]="r.zone">
                             {{ api.zoneText(r.zone) }}
                         </span>
                     </p>

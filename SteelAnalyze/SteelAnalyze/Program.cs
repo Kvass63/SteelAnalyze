@@ -44,6 +44,7 @@ else
     builder.Services.AddSingleton<IEmbeddingExtractor, UnavailableEmbeddingExtractor>();
 
 builder.Services.AddScoped<AuthService>();
+builder.Services.AddSingleton<LoginEncryption>();
 builder.Services.AddScoped<DefectClassService>();
 builder.Services.AddScoped<ReferenceService>();
 builder.Services.AddScoped<ReferenceImporter>();

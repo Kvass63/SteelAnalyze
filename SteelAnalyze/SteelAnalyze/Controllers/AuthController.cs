@@ -18,5 +18,8 @@ namespace SteelAnalyze.Controllers
         [HttpPost("login")]
         public ActionResult<LoginResponse> Login(LoginRequest request) =>
             OkOrError(_auth.Login(request.Username, request.Password));
+
+        [HttpGet("public-key")]
+        public ActionResult<PublicKeyResponse> GetPublicKey() => Ok(_auth.GetPublicKey());
     }
 }

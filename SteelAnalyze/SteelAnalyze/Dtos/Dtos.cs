@@ -37,6 +37,8 @@ namespace SteelAnalyze.Dtos
 
     public record LoginResponse(string Token, string Username, string Role);
 
+    public record PublicKeyResponse(string Key);
+
     public record ReferenceDto(
         int Id,
         int DefectClassId,

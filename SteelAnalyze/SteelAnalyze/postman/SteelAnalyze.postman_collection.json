@@ -55,6 +55,39 @@
       "name": "0. Вход",
       "item": [
         {
+          "name": "Открытый ключ для шифрования пароля",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/public-key",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "public-key"
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Статус 200', function () { pm.response.to.have.status(200); });",
+                  "pm.test('Есть открытый ключ', function () { pm.expect(pm.response.json().key).to.be.a('string').and.not.empty; });"
+                ]
+              }
+            }
+          ]
+        },
+        {
           "name": "Логин admin",
           "request": {
             "method": "POST",
@@ -165,6 +198,47 @@
             "body": {
               "mode": "raw",
               "raw": "{\"username\":\"admin\",\"password\":\"wrong\"}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Статус 401', function () { pm.response.to.have.status(401); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Логин: пароль без шифрования (401)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "login"
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"username\":\"admin\",\"password\":\"admin123\"}"
             }
           },
           "event": [
@@ -3436,6 +3510,107 @@
           ]
         }
       ]
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "// Шифрование пароля для запросов входа (RSA-OAEP, SHA-256) — как это делает сайт.",
+          "// Запрос с «без шифрования» в имени отправляется как есть (проверка, что открытый пароль не принимается).",
+          "const isLogin = pm.request.method === 'POST' && pm.request.url.getPath().endsWith('/api/auth/login');",
+          "",
+          "if (isLogin && !pm.info.requestName.includes('без шифрования')) {",
+          "    const CryptoJS = require('crypto-js');",
+          "",
+          "    const toWordArray = bytes => {",
+          "        const words = [];",
+          "        for (let i = 0; i < bytes.length; i++) words[i >>> 2] |= bytes[i] << (24 - (i % 4) * 8);",
+          "        return CryptoJS.lib.WordArray.create(words, bytes.length);",
+          "    };",
+          "    const toBytes = wordArray => {",
+          "        const bytes = [];",
+          "        for (let i = 0; i < wordArray.sigBytes; i++) bytes.push((wordArray.words[i >>> 2] >>> (24 - (i % 4) * 8)) & 0xff);",
+          "        return bytes;",
+          "    };",
+          "    const sha256 = bytes => toBytes(CryptoJS.SHA256(toWordArray(bytes)));",
+          "    const fromBase64 = text => toBytes(CryptoJS.enc.Base64.parse(text));",
+          "    const toBase64 = bytes => CryptoJS.enc.Base64.stringify(toWordArray(bytes));",
+          "    const utf8 = text => toBytes(CryptoJS.enc.Utf8.parse(text));",
+          "    const randomBytes = count => toBytes(CryptoJS.lib.WordArray.random(count));",
+          "",
+          "    const readDer = (bytes, pos) => {",
+          "        let len = bytes[pos + 1];",
+          "        let start = pos + 2;",
+          "        if (len & 0x80) {",
+          "            const count = len & 0x7f;",
+          "            len = 0;",
+          "            for (let i = 0; i < count; i++) len = len * 256 + bytes[start + i];",
+          "            start += count;",
+          "        }",
+          "        return { start, end: start + len };",
+          "    };",
+          "    const toBigInt = bytes => bytes.reduce((acc, b) => acc * 256n + BigInt(b), 0n);",
+          "    const modPow = (base, exp, mod) => {",
+          "        let result = 1n;",
+          "        base %= mod;",
+          "        while (exp > 0n) {",
+          "            if (exp & 1n) result = result * base % mod;",
+          "            base = base * base % mod;",
+          "            exp >>= 1n;",
+          "        }",
+          "        return result;",
+          "    };",
+          "    const mgf1 = (seed, length) => {",
+          "        let out = [];",
+          "        for (let counter = 0; out.length < length; counter++) {",
+          "            out = out.concat(sha256(seed.concat([counter >>> 24, (counter >>> 16) & 0xff, (counter >>> 8) & 0xff, counter & 0xff])));",
+          "        }",
+          "        return out.slice(0, length);",
+          "    };",
+          "",
+          "    const encrypt = (password, keyBase64) => {",
+          "        const spki = fromBase64(keyBase64);",
+          "        const outer = readDer(spki, 0);",
+          "        const algorithm = readDer(spki, outer.start);",
+          "        const bitString = readDer(spki, algorithm.end);",
+          "        const rsaKey = readDer(spki, bitString.start + 1);",
+          "        const nTlv = readDer(spki, rsaKey.start);",
+          "        const eTlv = readDer(spki, nTlv.end);",
+          "        const n = toBigInt(spki.slice(nTlv.start, nTlv.end));",
+          "        const e = toBigInt(spki.slice(eTlv.start, eTlv.end));",
+          "        const k = (n.toString(16).length + 1) >> 1;",
+          "",
+          "        const message = utf8(password);",
+          "        const hLen = 32;",
+          "        const db = sha256([]).concat(new Array(k - message.length - 2 * hLen - 2).fill(0), [1], message);",
+          "        const seed = randomBytes(hLen);",
+          "        const dbMask = mgf1(seed, db.length);",
+          "        const maskedDb = db.map((b, i) => b ^ dbMask[i]);",
+          "        const seedMask = mgf1(maskedDb, hLen);",
+          "        const maskedSeed = seed.map((b, i) => b ^ seedMask[i]);",
+          "        const em = [0].concat(maskedSeed, maskedDb);",
+          "",
+          "        const c = modPow(toBigInt(em), e, n).toString(16).padStart(k * 2, '0');",
+          "        const out = [];",
+          "        for (let i = 0; i < c.length; i += 2) out.push(parseInt(c.substr(i, 2), 16));",
+          "        return toBase64(out);",
+          "    };",
+          "",
+          "    pm.sendRequest(pm.variables.replaceIn('{{baseUrl}}') + '/api/auth/public-key', (err, res) => {",
+          "        if (err) {",
+          "            console.error('Не удалось получить открытый ключ', err);",
+          "            return;",
+          "        }",
+          "        const body = JSON.parse(pm.request.body.raw);",
+          "        body.password = encrypt(body.password, res.json().key);",
+          "        pm.request.body.update(JSON.stringify(body));",
+          "    });",
+          "}"
+        ]
+      }
     }
   ]
 }
