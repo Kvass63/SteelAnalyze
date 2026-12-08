@@ -10,6 +10,7 @@ using SteelAnalyze.Services;
 using SteelAnalyze.Soap;
 
 var builder = WebApplication.CreateBuilder(args);
+builder.Configuration.AddKeyPerFile("/run/secrets", optional: true);
 
 var jwtSettings = builder.Configuration.GetSection("Jwt").Get<JwtSettings>()
     ?? throw new InvalidOperationException("Секция Jwt отсутствует в конфигурации");
@@ -66,7 +67,14 @@ using (var scope = app.Services.CreateScope())
 {
     var db = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
     db.Database.Migrate();
-    DbSeeder.Seed(db);
+    try
+    {
+        DbSeeder.Seed(db);
+    }
+    catch (DbUpdateException)
+    {
+        app.Logger.LogInformation("Начальные данные уже добавлены другим экземпляром сервера");
+    }
 
     var extractor = app.Services.GetRequiredService<IEmbeddingExtractor>();
     if (extractor.IsAvailable)

@@ -30,3 +30,6 @@ training/output/
 __pycache__/
 # Список библиотек нужен в репозитории, хотя остальные .txt игнорируются
 !training/requirements.txt
+
+# Docker: секреты (ключи) не хранятся в репозитории
+deploy/secrets/

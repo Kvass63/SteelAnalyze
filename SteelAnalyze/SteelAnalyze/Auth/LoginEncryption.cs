@@ -7,6 +7,13 @@ namespace SteelAnalyze.Auth
     {
         private readonly RSA _rsa = RSA.Create(2048);
 
+        public LoginEncryption(IConfiguration configuration)
+        {
+            var privateKey = configuration["Rsa:PrivateKey"];
+            if (!string.IsNullOrEmpty(privateKey))
+                _rsa.ImportFromPem(privateKey);
+        }
+
         public string GetPublicKey() =>
             Convert.ToBase64String(_rsa.ExportSubjectPublicKeyInfo());
 

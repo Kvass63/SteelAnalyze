@@ -1,0 +1,48 @@
+services:
+  api:
+    image: steelanalyze-api:latest
+    volumes:
+      - data:/app/data
+      - type: bind
+        source: /run/desktop/mnt/host/d/BalpeisovLabs/SteelAnalyze/training
+        target: /data/training
+        read_only: true
+    secrets:
+      - source: jwt_key
+        target: Jwt__Key
+      - source: rsa_key
+        target: Rsa__PrivateKey
+    networks:
+      - backend
+    deploy:
+      replicas: 2
+      restart_policy:
+        condition: any
+      update_config:
+        parallelism: 1
+        delay: 10s
+        order: start-first
+
+  web:
+    image: steelanalyze-web:latest
+    ports:
+      - "8080:80"
+    networks:
+      - backend
+    deploy:
+      replicas: 1
+      restart_policy:
+        condition: any
+
+networks:
+  backend:
+    driver: overlay
+
+volumes:
+  data:
+
+secrets:
+  jwt_key:
+    file: ./secrets/jwt_key.txt
+  rsa_key:
+    file: ./secrets/rsa_private_key.pem
