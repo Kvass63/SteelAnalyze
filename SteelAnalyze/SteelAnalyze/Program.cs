@@ -2,9 +2,12 @@ using System.Text.Json.Serialization;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
+using SoapCore;
+using SoapCore.Extensibility;
 using SteelAnalyze.Auth;
 using SteelAnalyze.Data;
 using SteelAnalyze.Services;
+using SteelAnalyze.Soap;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -52,6 +55,11 @@ builder.Services.AddScoped<InspectionService>();
 builder.Services.AddScoped<RecognitionService>();
 builder.Services.AddScoped<AnalyticsService>();
 
+builder.Services.AddSoapCore();
+builder.Services.AddScoped<QualityService>();
+builder.Services.AddSoapMessageProcessor(new AuthorizeOperationMessageProcessor(
+    new Dictionary<string, Type> { ["/soap/quality"] = typeof(QualityService) }));
+
 var app = builder.Build();
 
 using (var scope = app.Services.CreateScope())
@@ -79,6 +87,7 @@ if (!app.Environment.IsDevelopment())
 }
 app.UseAuthentication();
 app.UseAuthorization();
+((IApplicationBuilder)app).UseSoapEndpoint<QualityService>("/soap/quality", new SoapEncoderOptions(), SoapSerializer.XmlSerializer);
 app.MapControllers();
 
 app.Run();

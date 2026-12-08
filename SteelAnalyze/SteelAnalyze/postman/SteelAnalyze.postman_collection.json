@@ -1,7 +1,7 @@
 {
   "info": {
     "name": "SteelAnalyze API",
-    "description": "Запускать папки по порядку: 0 -> 1 -> 2 -> 3 -> 4 -> 5 -> 6. Токены и Id сохраняются в переменные коллекции автоматически.",
+    "description": "Запускать папки по порядку: 0 -> 1 -> 2 -> 3 -> 4 -> 5 -> 6 -> 7 -> 8. Токены и Id сохраняются в переменные коллекции автоматически.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "variable": [
@@ -48,6 +48,14 @@
     {
       "key": "reviewInspectionId",
       "value": "0"
+    },
+    {
+      "key": "soapInspectionId",
+      "value": "0"
+    },
+    {
+      "key": "today",
+      "value": ""
     }
   ],
   "item": [
@@ -3484,6 +3492,515 @@
                 "api",
                 "inspections",
                 "{{reviewInspectionId}}"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Статус 204', function () { pm.response.to.have.status(204); });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "8. SOAP-сервис для MES/ERP",
+      "description": "SOAP-интерфейс /soap/quality (XML, договор WSDL). Те же данные, что и в REST, для корпоративных систем верхнего уровня. Нужны токены из папки 0 и эталоны из папки 6.",
+      "item": [
+        {
+          "name": "WSDL-договор (без токена)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/soap/quality?wsdl",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "soap",
+                "quality"
+              ],
+              "query": [
+                {
+                  "key": "wsdl",
+                  "value": null
+                }
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Статус 200', function () { pm.response.to.have.status(200); });",
+                  "const wsdl = pm.response.text();",
+                  "pm.test('Это WSDL-документ', function () { pm.expect(wsdl).to.include('wsdl:definitions'); });",
+                  "pm.test('В договоре 4 операции', function () {",
+                  "    ['GetDefectClasses', 'GetInspection', 'GetInspections', 'GetQualityReport'].forEach(op => pm.expect(wsdl).to.include('wsdl:operation name=\"' + op + '\"'));",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Проверить снимок через REST (operator)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/inspections",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "inspections"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{userToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "image",
+                  "type": "file",
+                  "src": "samples/scratch_reference.jpg"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Статус 201', function () { pm.response.to.have.status(201); });",
+                  "pm.collectionVariables.set('soapInspectionId', pm.response.json().id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "SOAP: справочник классов",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "text/xml; charset=utf-8"
+              },
+              {
+                "key": "SOAPAction",
+                "value": "\"urn:steelanalyze:quality/IQualityService/GetDefectClasses\""
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/soap/quality",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "soap",
+                "quality"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{userToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "<soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\" xmlns:q=\"urn:steelanalyze:quality\">\n  <soap:Body>\n    <q:GetDefectClasses />\n  </soap:Body>\n</soap:Envelope>",
+              "options": {
+                "raw": {
+                  "language": "xml"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Статус 200', function () { pm.response.to.have.status(200); });",
+                  "const xml = pm.response.text();",
+                  "pm.test('Ответ в SOAP-конверте', function () { pm.expect(xml).to.include('GetDefectClassesResponse'); });",
+                  "pm.test('В справочнике 11 классов, есть foreign', function () {",
+                  "    pm.expect((xml.match(/<DefectClassData>/g) || []).length).to.eql(11);",
+                  "    pm.expect(xml).to.include('<Code>foreign</Code>');",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "SOAP: запись журнала по Id",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "text/xml; charset=utf-8"
+              },
+              {
+                "key": "SOAPAction",
+                "value": "\"urn:steelanalyze:quality/IQualityService/GetInspection\""
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/soap/quality",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "soap",
+                "quality"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{userToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "<soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\" xmlns:q=\"urn:steelanalyze:quality\">\n  <soap:Body>\n    <q:GetInspection>\n      <q:id>{{soapInspectionId}}</q:id>\n    </q:GetInspection>\n  </soap:Body>\n</soap:Envelope>",
+              "options": {
+                "raw": {
+                  "language": "xml"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Статус 200', function () { pm.response.to.have.status(200); });",
+                  "const xml = pm.response.text();",
+                  "pm.test('Та же запись, что создана через REST', function () { pm.expect(xml).to.include('<Id>' + pm.collectionVariables.get('soapInspectionId') + '</Id>'); });",
+                  "pm.test('Определена царапина, есть вердикт', function () {",
+                  "    pm.expect(xml).to.include('<DefectCode>scratch</DefectCode>');",
+                  "    pm.expect(xml).to.match(/<Verdict>(Rejected|AcceptedWithRemark|ManualReview)<\\/Verdict>/);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "SOAP: несуществующая запись (Fault)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "text/xml; charset=utf-8"
+              },
+              {
+                "key": "SOAPAction",
+                "value": "\"urn:steelanalyze:quality/IQualityService/GetInspection\""
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/soap/quality",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "soap",
+                "quality"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{userToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "<soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\" xmlns:q=\"urn:steelanalyze:quality\">\n  <soap:Body>\n    <q:GetInspection>\n      <q:id>999999</q:id>\n    </q:GetInspection>\n  </soap:Body>\n</soap:Envelope>",
+              "options": {
+                "raw": {
+                  "language": "xml"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Статус 500 — так SOAP 1.1 передаёт ошибку', function () { pm.response.to.have.status(500); });",
+                  "const xml = pm.response.text();",
+                  "pm.test('Ошибка в блоке Fault', function () {",
+                  "    pm.expect(xml).to.include('Fault');",
+                  "    pm.expect(xml).to.include('не найдена');",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "SOAP: журнал за сегодня",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "text/xml; charset=utf-8"
+              },
+              {
+                "key": "SOAPAction",
+                "value": "\"urn:steelanalyze:quality/IQualityService/GetInspections\""
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/soap/quality",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "soap",
+                "quality"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{userToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "<soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\" xmlns:q=\"urn:steelanalyze:quality\">\n  <soap:Body>\n    <q:GetInspections>\n      <q:from>{{today}}</q:from>\n      <q:to>{{today}}</q:to>\n    </q:GetInspections>\n  </soap:Body>\n</soap:Envelope>",
+              "options": {
+                "raw": {
+                  "language": "xml"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.collectionVariables.set('today', new Date().toISOString().slice(0, 10));"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Статус 200', function () { pm.response.to.have.status(200); });",
+                  "pm.test('В журнале есть запись, созданная через REST', function () { pm.expect(pm.response.text()).to.include('<Id>' + pm.collectionVariables.get('soapInspectionId') + '</Id>'); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "SOAP: сводка качества за сегодня",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "text/xml; charset=utf-8"
+              },
+              {
+                "key": "SOAPAction",
+                "value": "\"urn:steelanalyze:quality/IQualityService/GetQualityReport\""
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/soap/quality",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "soap",
+                "quality"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "<soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\" xmlns:q=\"urn:steelanalyze:quality\">\n  <soap:Body>\n    <q:GetQualityReport>\n      <q:from>{{today}}</q:from>\n      <q:to>{{today}}</q:to>\n    </q:GetQualityReport>\n  </soap:Body>\n</soap:Envelope>",
+              "options": {
+                "raw": {
+                  "language": "xml"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.collectionVariables.set('today', new Date().toISOString().slice(0, 10));"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Статус 200', function () { pm.response.to.have.status(200); });",
+                  "const xml = pm.response.text();",
+                  "const num = tag => Number((xml.match(new RegExp('<' + tag + '>(\\\\d+)</' + tag + '>')) || [])[1]);",
+                  "pm.test('Всего проверок не меньше 1', function () { pm.expect(num('Total')).to.be.at.least(1); });",
+                  "pm.test('Брак + годные с замечанием + ждут решения = всего', function () {",
+                  "    pm.expect(num('Rejected') + num('AcceptedWithRemark') + num('AwaitingReview')).to.eql(num('Total'));",
+                  "});",
+                  "pm.test('Есть разбивка по классам', function () { pm.expect(xml).to.include('<DefectCountData>'); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "SOAP: без токена (401)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "text/xml; charset=utf-8"
+              },
+              {
+                "key": "SOAPAction",
+                "value": "\"urn:steelanalyze:quality/IQualityService/GetDefectClasses\""
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/soap/quality",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "soap",
+                "quality"
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "<soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\" xmlns:q=\"urn:steelanalyze:quality\">\n  <soap:Body>\n    <q:GetDefectClasses />\n  </soap:Body>\n</soap:Envelope>",
+              "options": {
+                "raw": {
+                  "language": "xml"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Статус 401', function () { pm.response.to.have.status(401); });",
+                  "pm.test('Ошибка в блоке Fault', function () { pm.expect(pm.response.text()).to.include('Fault'); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Удалить запись, созданную для SOAP (admin)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/inspections/{{soapInspectionId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "inspections",
+                "{{soapInspectionId}}"
               ]
             },
             "auth": {
