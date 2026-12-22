@@ -1,0 +1,1104 @@
+{
+  "trained_at": "2026-12-22T18:42:03",
+  "smoke_run": false,
+  "device": "NVIDIA GeForce RTX 5070",
+  "torch_version": "2.14.1+cu130",
+  "epochs": 12,
+  "training_minutes": 13.8,
+  "threshold": 0.85,
+  "onnx_max_difference": 4.872679710388184e-06,
+  "cpu_seconds_2048x1000": 0.6,
+  "history": [
+    {
+      "epoch": 1,
+      "loss": 0.4396376833438873,
+      "val_auc": {
+        "GC10": 0.9061480140070689,
+        "Severstal": 0.9426999286898972
+      }
+    },
+    {
+      "epoch": 2,
+      "loss": 0.22247508506774902,
+      "val_auc": {
+        "GC10": 0.9178027052868417,
+        "Severstal": 0.9617068086458826
+      }
+    },
+    {
+      "epoch": 3,
+      "loss": 0.20339670449495315,
+      "val_auc": {
+        "GC10": 0.9210469896338909,
+        "Severstal": 0.9704593892970746
+      }
+    },
+    {
+      "epoch": 4,
+      "loss": 0.18933669251799584,
+      "val_auc": {
+        "GC10": 0.9236895464050718,
+        "Severstal": 0.9726775474666218
+      }
+    },
+    {
+      "epoch": 5,
+      "loss": 0.1690427916288376,
+      "val_auc": {
+        "GC10": 0.9175278233319429,
+        "Severstal": 0.979425967026422
+      }
+    },
+    {
+      "epoch": 6,
+      "loss": 0.15755239498615264,
+      "val_auc": {
+        "GC10": 0.9173301278563084,
+        "Severstal": 0.9772326472072881
+      }
+    },
+    {
+      "epoch": 7,
+      "loss": 0.1370680184096098,
+      "val_auc": {
+        "GC10": 0.9255992403262338,
+        "Severstal": 0.980774382312958
+      }
+    },
+    {
+      "epoch": 8,
+      "loss": 0.12651461941301823,
+      "val_auc": {
+        "GC10": 0.9210876263884809,
+        "Severstal": 0.9829239679398325
+      }
+    },
+    {
+      "epoch": 9,
+      "loss": 0.1149417931497097,
+      "val_auc": {
+        "GC10": 0.913058364188463,
+        "Severstal": 0.9834027738828751
+      }
+    },
+    {
+      "epoch": 10,
+      "loss": 0.10725420957207679,
+      "val_auc": {
+        "GC10": 0.9187556838908898,
+        "Severstal": 0.9845614295138361
+      }
+    },
+    {
+      "epoch": 11,
+      "loss": 0.09823089018315077,
+      "val_auc": {
+        "GC10": 0.9235059803757172,
+        "Severstal": 0.9851540778962717
+      }
+    },
+    {
+      "epoch": 12,
+      "loss": 0.09676219304800034,
+      "val_auc": {
+        "GC10": 0.9208900476851296,
+        "Severstal": 0.9852639809198737
+      }
+    }
+  ],
+  "val_thresholds": [
+    {
+      "threshold": 0.001,
+      "not_found_NEU": 0.0,
+      "not_found_GC10": 0.0,
+      "not_found_Severstal": 0.0,
+      "false_alarms": 0.7751412429378531,
+      "false_alarms_GC10_tiles": 0.9795463283352557
+    },
+    {
+      "threshold": 0.005,
+      "not_found_NEU": 0.0,
+      "not_found_GC10": 0.0,
+      "not_found_Severstal": 0.0,
+      "false_alarms": 0.5435028248587571,
+      "false_alarms_GC10_tiles": 0.8943483275663207
+    },
+    {
+      "threshold": 0.01,
+      "not_found_NEU": 0.0,
+      "not_found_GC10": 0.0,
+      "not_found_Severstal": 0.0,
+      "false_alarms": 0.4689265536723164,
+      "false_alarms_GC10_tiles": 0.8040369088811995
+    },
+    {
+      "threshold": 0.02,
+      "not_found_NEU": 0.0,
+      "not_found_GC10": 0.0,
+      "not_found_Severstal": 0.001004016064257028,
+      "false_alarms": 0.37401129943502825,
+      "false_alarms_GC10_tiles": 0.6736255286428297
+    },
+    {
+      "threshold": 0.03,
+      "not_found_NEU": 0.0,
+      "not_found_GC10": 0.0,
+      "not_found_Severstal": 0.002008032128514056,
+      "false_alarms": 0.3220338983050847,
+      "false_alarms_GC10_tiles": 0.5835063437139562
+    },
+    {
+      "threshold": 0.04,
+      "not_found_NEU": 0.0,
+      "not_found_GC10": 0.0,
+      "not_found_Severstal": 0.002008032128514056,
+      "false_alarms": 0.2903954802259887,
+      "false_alarms_GC10_tiles": 0.5159554017685506
+    },
+    {
+      "threshold": 0.05,
+      "not_found_NEU": 0.0,
+      "not_found_GC10": 0.0,
+      "not_found_Severstal": 0.0030120481927710845,
+      "false_alarms": 0.27005649717514124,
+      "false_alarms_GC10_tiles": 0.4607458669742407
+    },
+    {
+      "threshold": 0.06,
+      "not_found_NEU": 0.0,
+      "not_found_GC10": 0.0,
+      "not_found_Severstal": 0.0030120481927710845,
+      "false_alarms": 0.25310734463276835,
+      "false_alarms_GC10_tiles": 0.4166089965397924
+    },
+    {
+      "threshold": 0.07,
+      "not_found_NEU": 0.0,
+      "not_found_GC10": 0.0,
+      "not_found_Severstal": 0.0030120481927710845,
+      "false_alarms": 0.23728813559322035,
+      "false_alarms_GC10_tiles": 0.3782006920415225
+    },
+    {
+      "threshold": 0.08,
+      "not_found_NEU": 0.0,
+      "not_found_GC10": 0.0,
+      "not_found_Severstal": 0.0030120481927710845,
+      "false_alarms": 0.22598870056497175,
+      "false_alarms_GC10_tiles": 0.3482891195693964
+    },
+    {
+      "threshold": 0.09,
+      "not_found_NEU": 0.0,
+      "not_found_GC10": 0.0,
+      "not_found_Severstal": 0.004016064257028112,
+      "false_alarms": 0.21807909604519773,
+      "false_alarms_GC10_tiles": 0.32187620146097656
+    },
+    {
+      "threshold": 0.1,
+      "not_found_NEU": 0.0,
+      "not_found_GC10": 0.0,
+      "not_found_Severstal": 0.004016064257028112,
+      "false_alarms": 0.20564971751412428,
+      "false_alarms_GC10_tiles": 0.29873125720876587
+    },
+    {
+      "threshold": 0.11,
+      "not_found_NEU": 0.0,
+      "not_found_GC10": 0.0,
+      "not_found_Severstal": 0.004016064257028112,
+      "false_alarms": 0.2,
+      "false_alarms_GC10_tiles": 0.2782006920415225
+    },
+    {
+      "threshold": 0.12,
+      "not_found_NEU": 0.0,
+      "not_found_GC10": 0.0,
+      "not_found_Severstal": 0.004016064257028112,
+      "false_alarms": 0.19548022598870057,
+      "false_alarms_GC10_tiles": 0.2601307189542484
+    },
+    {
+      "threshold": 0.13,
+      "not_found_NEU": 0.0,
+      "not_found_GC10": 0.0,
+      "not_found_Severstal": 0.004016064257028112,
+      "false_alarms": 0.1943502824858757,
+      "false_alarms_GC10_tiles": 0.24452133794694347
+    },
+    {
+      "threshold": 0.14,
+      "not_found_NEU": 0.0,
+      "not_found_GC10": 0.0,
+      "not_found_Severstal": 0.004016064257028112,
+      "false_alarms": 0.192090395480226,
+      "false_alarms_GC10_tiles": 0.23018069973087274
+    },
+    {
+      "threshold": 0.15,
+      "not_found_NEU": 0.0,
+      "not_found_GC10": 0.0,
+      "not_found_Severstal": 0.004016064257028112,
+      "false_alarms": 0.18531073446327684,
+      "false_alarms_GC10_tiles": 0.21753171856978085
+    },
+    {
+      "threshold": 0.16,
+      "not_found_NEU": 0.0,
+      "not_found_GC10": 0.0,
+      "not_found_Severstal": 0.004016064257028112,
+      "false_alarms": 0.1807909604519774,
+      "false_alarms_GC10_tiles": 0.20734332948865822
+    },
+    {
+      "threshold": 0.17,
+      "not_found_NEU": 0.0,
+      "not_found_GC10": 0.0,
+      "not_found_Severstal": 0.004016064257028112,
+      "false_alarms": 0.17175141242937852,
+      "false_alarms_GC10_tiles": 0.1974240676662822
+    },
+    {
+      "threshold": 0.18,
+      "not_found_NEU": 0.0,
+      "not_found_GC10": 0.0,
+      "not_found_Severstal": 0.0050200803212851405,
+      "false_alarms": 0.16271186440677965,
+      "false_alarms_GC10_tiles": 0.18785082660515187
+    },
+    {
+      "threshold": 0.19,
+      "not_found_NEU": 0.0,
+      "not_found_GC10": 0.0,
+      "not_found_Severstal": 0.0050200803212851405,
+      "false_alarms": 0.15593220338983052,
+      "false_alarms_GC10_tiles": 0.1797770088427528
+    },
+    {
+      "threshold": 0.2,
+      "not_found_NEU": 0.0,
+      "not_found_GC10": 0.0,
+      "not_found_Severstal": 0.0050200803212851405,
+      "false_alarms": 0.1536723163841808,
+      "false_alarms_GC10_tiles": 0.17235678585159553
+    },
+    {
+      "threshold": 0.21,
+      "not_found_NEU": 0.0,
+      "not_found_GC10": 0.0,
+      "not_found_Severstal": 0.0050200803212851405,
+      "false_alarms": 0.1536723163841808,
+      "false_alarms_GC10_tiles": 0.1645520953479431
+    },
+    {
+      "threshold": 0.22,
+      "not_found_NEU": 0.0,
+      "not_found_GC10": 0.0,
+      "not_found_Severstal": 0.0050200803212851405,
+      "false_alarms": 0.15028248587570622,
+      "false_alarms_GC10_tiles": 0.1578239138792772
+    },
+    {
+      "threshold": 0.23,
+      "not_found_NEU": 0.0,
+      "not_found_GC10": 0.0,
+      "not_found_Severstal": 0.0050200803212851405,
+      "false_alarms": 0.14463276836158193,
+      "false_alarms_GC10_tiles": 0.15155709342560553
+    },
+    {
+      "threshold": 0.24,
+      "not_found_NEU": 0.0,
+      "not_found_GC10": 0.0,
+      "not_found_Severstal": 0.0050200803212851405,
+      "false_alarms": 0.1401129943502825,
+      "false_alarms_GC10_tiles": 0.14705882352941177
+    },
+    {
+      "threshold": 0.25,
+      "not_found_NEU": 0.0,
+      "not_found_GC10": 0.0,
+      "not_found_Severstal": 0.0050200803212851405,
+      "false_alarms": 0.1401129943502825,
+      "false_alarms_GC10_tiles": 0.14209919261822376
+    },
+    {
+      "threshold": 0.26,
+      "not_found_NEU": 0.0,
+      "not_found_GC10": 0.0,
+      "not_found_Severstal": 0.0050200803212851405,
+      "false_alarms": 0.13898305084745763,
+      "false_alarms_GC10_tiles": 0.1368319876970396
+    },
+    {
+      "threshold": 0.27,
+      "not_found_NEU": 0.0,
+      "not_found_GC10": 0.0,
+      "not_found_Severstal": 0.0050200803212851405,
+      "false_alarms": 0.1344632768361582,
+      "false_alarms_GC10_tiles": 0.1318723567858516
+    },
+    {
+      "threshold": 0.28,
+      "not_found_NEU": 0.0,
+      "not_found_GC10": 0.0,
+      "not_found_Severstal": 0.0050200803212851405,
+      "false_alarms": 0.1344632768361582,
+      "false_alarms_GC10_tiles": 0.12725874663590928
+    },
+    {
+      "threshold": 0.29,
+      "not_found_NEU": 0.0,
+      "not_found_GC10": 0.0,
+      "not_found_Severstal": 0.0050200803212851405,
+      "false_alarms": 0.1310734463276836,
+      "false_alarms_GC10_tiles": 0.12314494425221069
+    },
+    {
+      "threshold": 0.3,
+      "not_found_NEU": 0.0,
+      "not_found_GC10": 0.0,
+      "not_found_Severstal": 0.0050200803212851405,
+      "false_alarms": 0.12768361581920903,
+      "false_alarms_GC10_tiles": 0.11922337562475971
+    },
+    {
+      "threshold": 0.31,
+      "not_found_NEU": 0.0,
+      "not_found_GC10": 0.0,
+      "not_found_Severstal": 0.006024096385542169,
+      "false_alarms": 0.12542372881355932,
+      "false_alarms_GC10_tiles": 0.11557093425605536
+    },
+    {
+      "threshold": 0.32,
+      "not_found_NEU": 0.0,
+      "not_found_GC10": 0.0,
+      "not_found_Severstal": 0.006024096385542169,
+      "false_alarms": 0.12316384180790961,
+      "false_alarms_GC10_tiles": 0.11195693963860054
+    },
+    {
+      "threshold": 0.33,
+      "not_found_NEU": 0.0,
+      "not_found_GC10": 0.0,
+      "not_found_Severstal": 0.006024096385542169,
+      "false_alarms": 0.12090395480225989,
+      "false_alarms_GC10_tiles": 0.1081122645136486
+    },
+    {
+      "threshold": 0.34,
+      "not_found_NEU": 0.0,
+      "not_found_GC10": 0.0029069767441860465,
+      "not_found_Severstal": 0.006024096385542169,
+      "false_alarms": 0.11977401129943503,
+      "false_alarms_GC10_tiles": 0.10461361014994233
+    },
+    {
+      "threshold": 0.35,
+      "not_found_NEU": 0.0,
+      "not_found_GC10": 0.0029069767441860465,
+      "not_found_Severstal": 0.006024096385542169,
+      "false_alarms": 0.11864406779661017,
+      "false_alarms_GC10_tiles": 0.10203767781622453
+    },
+    {
+      "threshold": 0.36,
+      "not_found_NEU": 0.0,
+      "not_found_GC10": 0.0029069767441860465,
+      "not_found_Severstal": 0.006024096385542169,
+      "false_alarms": 0.11751412429378531,
+      "false_alarms_GC10_tiles": 0.09953863898500577
+    },
+    {
+      "threshold": 0.37,
+      "not_found_NEU": 0.0,
+      "not_found_GC10": 0.0029069767441860465,
+      "not_found_Severstal": 0.006024096385542169,
+      "false_alarms": 0.1152542372881356,
+      "false_alarms_GC10_tiles": 0.09753940792003075
+    },
+    {
+      "threshold": 0.38,
+      "not_found_NEU": 0.0,
+      "not_found_GC10": 0.0029069767441860465,
+      "not_found_Severstal": 0.006024096385542169,
+      "false_alarms": 0.11299435028248588,
+      "false_alarms_GC10_tiles": 0.09515570934256055
+    },
+    {
+      "threshold": 0.39,
+      "not_found_NEU": 0.0,
+      "not_found_GC10": 0.0029069767441860465,
+      "not_found_Severstal": 0.006024096385542169,
+      "false_alarms": 0.11073446327683616,
+      "false_alarms_GC10_tiles": 0.09238754325259516
+    },
+    {
+      "threshold": 0.4,
+      "not_found_NEU": 0.0,
+      "not_found_GC10": 0.0029069767441860465,
+      "not_found_Severstal": 0.007028112449799197,
+      "false_alarms": 0.10847457627118644,
+      "false_alarms_GC10_tiles": 0.09000384467512496
+    },
+    {
+      "threshold": 0.41,
+      "not_found_NEU": 0.0,
+      "not_found_GC10": 0.0029069767441860465,
+      "not_found_Severstal": 0.007028112449799197,
+      "false_alarms": 0.10621468926553672,
+      "false_alarms_GC10_tiles": 0.08727412533640908
+    },
+    {
+      "threshold": 0.42,
+      "not_found_NEU": 0.0,
+      "not_found_GC10": 0.0029069767441860465,
+      "not_found_Severstal": 0.007028112449799197,
+      "false_alarms": 0.103954802259887,
+      "false_alarms_GC10_tiles": 0.08569780853517878
+    },
+    {
+      "threshold": 0.43,
+      "not_found_NEU": 0.0,
+      "not_found_GC10": 0.0029069767441860465,
+      "not_found_Severstal": 0.007028112449799197,
+      "false_alarms": 0.103954802259887,
+      "false_alarms_GC10_tiles": 0.08354479046520569
+    },
+    {
+      "threshold": 0.44,
+      "not_found_NEU": 0.0,
+      "not_found_GC10": 0.0029069767441860465,
+      "not_found_Severstal": 0.009036144578313253,
+      "false_alarms": 0.1016949152542373,
+      "false_alarms_GC10_tiles": 0.08173779315647828
+    },
+    {
+      "threshold": 0.45,
+      "not_found_NEU": 0.0,
+      "not_found_GC10": 0.0029069767441860465,
+      "not_found_Severstal": 0.009036144578313253,
+      "false_alarms": 0.09830508474576272,
+      "false_alarms_GC10_tiles": 0.08031526336024605
+    },
+    {
+      "threshold": 0.46,
+      "not_found_NEU": 0.0,
+      "not_found_GC10": 0.0029069767441860465,
+      "not_found_Severstal": 0.010040160642570281,
+      "false_alarms": 0.09830508474576272,
+      "false_alarms_GC10_tiles": 0.07850826605151864
+    },
+    {
+      "threshold": 0.47,
+      "not_found_NEU": 0.0,
+      "not_found_GC10": 0.0029069767441860465,
+      "not_found_Severstal": 0.010040160642570281,
+      "false_alarms": 0.09830508474576272,
+      "false_alarms_GC10_tiles": 0.07681660899653979
+    },
+    {
+      "threshold": 0.48,
+      "not_found_NEU": 0.0,
+      "not_found_GC10": 0.0029069767441860465,
+      "not_found_Severstal": 0.010040160642570281,
+      "false_alarms": 0.09491525423728814,
+      "false_alarms_GC10_tiles": 0.07493271818531334
+    },
+    {
+      "threshold": 0.49,
+      "not_found_NEU": 0.0,
+      "not_found_GC10": 0.0029069767441860465,
+      "not_found_Severstal": 0.01104417670682731,
+      "false_alarms": 0.09491525423728814,
+      "false_alarms_GC10_tiles": 0.07370242214532872
+    },
+    {
+      "threshold": 0.5,
+      "not_found_NEU": 0.0,
+      "not_found_GC10": 0.0029069767441860465,
+      "not_found_Severstal": 0.01104417670682731,
+      "false_alarms": 0.09378531073446328,
+      "false_alarms_GC10_tiles": 0.07239523260284506
+    },
+    {
+      "threshold": 0.51,
+      "not_found_NEU": 0.0,
+      "not_found_GC10": 0.0029069767441860465,
+      "not_found_Severstal": 0.012048192771084338,
+      "false_alarms": 0.09378531073446328,
+      "false_alarms_GC10_tiles": 0.0710880430603614
+    },
+    {
+      "threshold": 0.52,
+      "not_found_NEU": 0.0,
+      "not_found_GC10": 0.0029069767441860465,
+      "not_found_Severstal": 0.013052208835341365,
+      "false_alarms": 0.09265536723163842,
+      "false_alarms_GC10_tiles": 0.06993464052287582
+    },
+    {
+      "threshold": 0.53,
+      "not_found_NEU": 0.0,
+      "not_found_GC10": 0.0029069767441860465,
+      "not_found_Severstal": 0.014056224899598393,
+      "false_alarms": 0.09265536723163842,
+      "false_alarms_GC10_tiles": 0.06858900422914263
+    },
+    {
+      "threshold": 0.54,
+      "not_found_NEU": 0.0,
+      "not_found_GC10": 0.0029069767441860465,
+      "not_found_Severstal": 0.014056224899598393,
+      "false_alarms": 0.08926553672316384,
+      "false_alarms_GC10_tiles": 0.06766628219915417
+    },
+    {
+      "threshold": 0.55,
+      "not_found_NEU": 0.0,
+      "not_found_GC10": 0.0029069767441860465,
+      "not_found_Severstal": 0.015060240963855422,
+      "false_alarms": 0.08813559322033898,
+      "false_alarms_GC10_tiles": 0.06658977316416763
+    },
+    {
+      "threshold": 0.56,
+      "not_found_NEU": 0.0,
+      "not_found_GC10": 0.0029069767441860465,
+      "not_found_Severstal": 0.01606425702811245,
+      "false_alarms": 0.08700564971751412,
+      "false_alarms_GC10_tiles": 0.06562860438292964
+    },
+    {
+      "threshold": 0.57,
+      "not_found_NEU": 0.0,
+      "not_found_GC10": 0.0029069767441860465,
+      "not_found_Severstal": 0.01606425702811245,
+      "false_alarms": 0.08700564971751412,
+      "false_alarms_GC10_tiles": 0.06462898885044213
+    },
+    {
+      "threshold": 0.58,
+      "not_found_NEU": 0.0,
+      "not_found_GC10": 0.005813953488372093,
+      "not_found_Severstal": 0.01706827309236948,
+      "false_alarms": 0.0847457627118644,
+      "false_alarms_GC10_tiles": 0.06370626682045367
+    },
+    {
+      "threshold": 0.59,
+      "not_found_NEU": 0.0,
+      "not_found_GC10": 0.011627906976744186,
+      "not_found_Severstal": 0.01706827309236948,
+      "false_alarms": 0.0847457627118644,
+      "false_alarms_GC10_tiles": 0.06274509803921569
+    },
+    {
+      "threshold": 0.6,
+      "not_found_NEU": 0.0,
+      "not_found_GC10": 0.011627906976744186,
+      "not_found_Severstal": 0.01706827309236948,
+      "false_alarms": 0.08361581920903954,
+      "false_alarms_GC10_tiles": 0.061361014994232986
+    },
+    {
+      "threshold": 0.61,
+      "not_found_NEU": 0.0,
+      "not_found_GC10": 0.014534883720930232,
+      "not_found_Severstal": 0.01706827309236948,
+      "false_alarms": 0.08135593220338982,
+      "false_alarms_GC10_tiles": 0.05997693194925029
+    },
+    {
+      "threshold": 0.62,
+      "not_found_NEU": 0.0,
+      "not_found_GC10": 0.014534883720930232,
+      "not_found_Severstal": 0.01706827309236948,
+      "false_alarms": 0.08022598870056497,
+      "false_alarms_GC10_tiles": 0.05905420991926182
+    },
+    {
+      "threshold": 0.63,
+      "not_found_NEU": 0.0,
+      "not_found_GC10": 0.014534883720930232,
+      "not_found_Severstal": 0.01706827309236948,
+      "false_alarms": 0.07796610169491526,
+      "false_alarms_GC10_tiles": 0.058400615148019995
+    },
+    {
+      "threshold": 0.64,
+      "not_found_NEU": 0.0,
+      "not_found_GC10": 0.014534883720930232,
+      "not_found_Severstal": 0.01706827309236948,
+      "false_alarms": 0.07570621468926554,
+      "false_alarms_GC10_tiles": 0.05720876585928489
+    },
+    {
+      "threshold": 0.65,
+      "not_found_NEU": 0.0,
+      "not_found_GC10": 0.014534883720930232,
+      "not_found_Severstal": 0.018072289156626505,
+      "false_alarms": 0.07457627118644068,
+      "false_alarms_GC10_tiles": 0.056247597078046906
+    },
+    {
+      "threshold": 0.66,
+      "not_found_NEU": 0.0,
+      "not_found_GC10": 0.014534883720930232,
+      "not_found_Severstal": 0.018072289156626505,
+      "false_alarms": 0.07231638418079096,
+      "false_alarms_GC10_tiles": 0.05536332179930796
+    },
+    {
+      "threshold": 0.67,
+      "not_found_NEU": 0.0,
+      "not_found_GC10": 0.014534883720930232,
+      "not_found_Severstal": 0.020080321285140562,
+      "false_alarms": 0.0711864406779661,
+      "false_alarms_GC10_tiles": 0.054479046520569015
+    },
+    {
+      "threshold": 0.68,
+      "not_found_NEU": 0.0,
+      "not_found_GC10": 0.014534883720930232,
+      "not_found_Severstal": 0.02108433734939759,
+      "false_alarms": 0.0711864406779661,
+      "false_alarms_GC10_tiles": 0.05344098423683199
+    },
+    {
+      "threshold": 0.69,
+      "not_found_NEU": 0.0,
+      "not_found_GC10": 0.014534883720930232,
+      "not_found_Severstal": 0.02108433734939759,
+      "false_alarms": 0.0711864406779661,
+      "false_alarms_GC10_tiles": 0.05228758169934641
+    },
+    {
+      "threshold": 0.7,
+      "not_found_NEU": 0.0,
+      "not_found_GC10": 0.014534883720930232,
+      "not_found_Severstal": 0.024096385542168676,
+      "false_alarms": 0.06892655367231638,
+      "false_alarms_GC10_tiles": 0.051557093425605535
+    },
+    {
+      "threshold": 0.71,
+      "not_found_NEU": 0.0,
+      "not_found_GC10": 0.014534883720930232,
+      "not_found_Severstal": 0.02710843373493976,
+      "false_alarms": 0.0655367231638418,
+      "false_alarms_GC10_tiles": 0.05086505190311419
+    },
+    {
+      "threshold": 0.72,
+      "not_found_NEU": 0.0,
+      "not_found_GC10": 0.014534883720930232,
+      "not_found_Severstal": 0.02710843373493976,
+      "false_alarms": 0.0655367231638418,
+      "false_alarms_GC10_tiles": 0.04971164936562861
+    },
+    {
+      "threshold": 0.73,
+      "not_found_NEU": 0.0,
+      "not_found_GC10": 0.01744186046511628,
+      "not_found_Severstal": 0.02710843373493976,
+      "false_alarms": 0.06440677966101695,
+      "false_alarms_GC10_tiles": 0.0485198000768935
+    },
+    {
+      "threshold": 0.74,
+      "not_found_NEU": 0.0,
+      "not_found_GC10": 0.01744186046511628,
+      "not_found_Severstal": 0.02710843373493976,
+      "false_alarms": 0.062146892655367235,
+      "false_alarms_GC10_tiles": 0.047020376778162246
+    },
+    {
+      "threshold": 0.75,
+      "not_found_NEU": 0.0,
+      "not_found_GC10": 0.01744186046511628,
+      "not_found_Severstal": 0.030120481927710843,
+      "false_alarms": 0.05875706214689266,
+      "false_alarms_GC10_tiles": 0.04609765474817378
+    },
+    {
+      "threshold": 0.76,
+      "not_found_NEU": 0.0,
+      "not_found_GC10": 0.01744186046511628,
+      "not_found_Severstal": 0.03112449799196787,
+      "false_alarms": 0.0576271186440678,
+      "false_alarms_GC10_tiles": 0.04559784698193003
+    },
+    {
+      "threshold": 0.77,
+      "not_found_NEU": 0.0,
+      "not_found_GC10": 0.01744186046511628,
+      "not_found_Severstal": 0.0321285140562249,
+      "false_alarms": 0.0576271186440678,
+      "false_alarms_GC10_tiles": 0.044675124951941564
+    },
+    {
+      "threshold": 0.78,
+      "not_found_NEU": 0.0,
+      "not_found_GC10": 0.020348837209302327,
+      "not_found_Severstal": 0.03313253012048193,
+      "false_alarms": 0.05536723163841808,
+      "false_alarms_GC10_tiles": 0.04379084967320261
+    },
+    {
+      "threshold": 0.79,
+      "not_found_NEU": 0.0,
+      "not_found_GC10": 0.020348837209302327,
+      "not_found_Severstal": 0.035140562248995984,
+      "false_alarms": 0.05423728813559322,
+      "false_alarms_GC10_tiles": 0.042906574394463666
+    },
+    {
+      "threshold": 0.8,
+      "not_found_NEU": 0.0,
+      "not_found_GC10": 0.020348837209302327,
+      "not_found_Severstal": 0.03614457831325301,
+      "false_alarms": 0.05310734463276836,
+      "false_alarms_GC10_tiles": 0.041714725105728566
+    },
+    {
+      "threshold": 0.81,
+      "not_found_NEU": 0.0,
+      "not_found_GC10": 0.023255813953488372,
+      "not_found_Severstal": 0.03815261044176707,
+      "false_alarms": 0.05310734463276836,
+      "false_alarms_GC10_tiles": 0.0405997693194925
+    },
+    {
+      "threshold": 0.82,
+      "not_found_NEU": 0.0,
+      "not_found_GC10": 0.023255813953488372,
+      "not_found_Severstal": 0.0391566265060241,
+      "false_alarms": 0.0519774011299435,
+      "false_alarms_GC10_tiles": 0.03948481353325644
+    },
+    {
+      "threshold": 0.83,
+      "not_found_NEU": 0.0,
+      "not_found_GC10": 0.023255813953488372,
+      "not_found_Severstal": 0.0391566265060241,
+      "false_alarms": 0.04971751412429379,
+      "false_alarms_GC10_tiles": 0.03867743175701653
+    },
+    {
+      "threshold": 0.84,
+      "not_found_NEU": 0.0,
+      "not_found_GC10": 0.023255813953488372,
+      "not_found_Severstal": 0.04216867469879518,
+      "false_alarms": 0.04858757062146893,
+      "false_alarms_GC10_tiles": 0.03790849673202614
+    },
+    {
+      "threshold": 0.85,
+      "not_found_NEU": 0.0,
+      "not_found_GC10": 0.023255813953488372,
+      "not_found_Severstal": 0.04618473895582329,
+      "false_alarms": 0.04632768361581921,
+      "false_alarms_GC10_tiles": 0.037024221453287195
+    },
+    {
+      "threshold": 0.86,
+      "not_found_NEU": 0.0,
+      "not_found_GC10": 0.023255813953488372,
+      "not_found_Severstal": 0.05120481927710843,
+      "false_alarms": 0.04406779661016949,
+      "false_alarms_GC10_tiles": 0.03629373317954633
+    },
+    {
+      "threshold": 0.87,
+      "not_found_NEU": 0.0,
+      "not_found_GC10": 0.023255813953488372,
+      "not_found_Severstal": 0.05321285140562249,
+      "false_alarms": 0.04180790960451977,
+      "false_alarms_GC10_tiles": 0.035063437139561705
+    },
+    {
+      "threshold": 0.88,
+      "not_found_NEU": 0.0,
+      "not_found_GC10": 0.023255813953488372,
+      "not_found_Severstal": 0.05421686746987952,
+      "false_alarms": 0.04067796610169491,
+      "false_alarms_GC10_tiles": 0.03410226835832372
+    },
+    {
+      "threshold": 0.89,
+      "not_found_NEU": 0.0,
+      "not_found_GC10": 0.023255813953488372,
+      "not_found_Severstal": 0.055220883534136546,
+      "false_alarms": 0.04067796610169491,
+      "false_alarms_GC10_tiles": 0.03275663206459054
+    },
+    {
+      "threshold": 0.9,
+      "not_found_NEU": 0.0,
+      "not_found_GC10": 0.023255813953488372,
+      "not_found_Severstal": 0.0572289156626506,
+      "false_alarms": 0.03954802259887006,
+      "false_alarms_GC10_tiles": 0.03141099577085736
+    },
+    {
+      "threshold": 0.91,
+      "not_found_NEU": 0.0,
+      "not_found_GC10": 0.029069767441860465,
+      "not_found_Severstal": 0.06325301204819277,
+      "false_alarms": 0.0384180790960452,
+      "false_alarms_GC10_tiles": 0.029988465974625143
+    },
+    {
+      "threshold": 0.92,
+      "not_found_NEU": 0.0,
+      "not_found_GC10": 0.029069767441860465,
+      "not_found_Severstal": 0.06726907630522089,
+      "false_alarms": 0.03728813559322034,
+      "false_alarms_GC10_tiles": 0.02883506343713956
+    },
+    {
+      "threshold": 0.93,
+      "not_found_NEU": 0.0,
+      "not_found_GC10": 0.029069767441860465,
+      "not_found_Severstal": 0.06927710843373494,
+      "false_alarms": 0.03389830508474576,
+      "false_alarms_GC10_tiles": 0.027873894655901576
+    },
+    {
+      "threshold": 0.94,
+      "not_found_NEU": 0.0,
+      "not_found_GC10": 0.03197674418604651,
+      "not_found_Severstal": 0.07530120481927711,
+      "false_alarms": 0.0327683615819209,
+      "false_alarms_GC10_tiles": 0.02610534409842368
+    },
+    {
+      "threshold": 0.95,
+      "not_found_NEU": 0.0,
+      "not_found_GC10": 0.0377906976744186,
+      "not_found_Severstal": 0.08433734939759036,
+      "false_alarms": 0.02824858757062147,
+      "false_alarms_GC10_tiles": 0.024798154555940023
+    },
+    {
+      "threshold": 0.96,
+      "not_found_NEU": 0.0,
+      "not_found_GC10": 0.0377906976744186,
+      "not_found_Severstal": 0.0963855421686747,
+      "false_alarms": 0.02598870056497175,
+      "false_alarms_GC10_tiles": 0.02306805074971165
+    },
+    {
+      "threshold": 0.97,
+      "not_found_NEU": 0.0,
+      "not_found_GC10": 0.05232558139534884,
+      "not_found_Severstal": 0.11144578313253012,
+      "false_alarms": 0.022598870056497175,
+      "false_alarms_GC10_tiles": 0.020876585928489042
+    },
+    {
+      "threshold": 0.98,
+      "not_found_NEU": 0.0,
+      "not_found_GC10": 0.06686046511627906,
+      "not_found_Severstal": 0.1395582329317269,
+      "false_alarms": 0.020338983050847456,
+      "false_alarms_GC10_tiles": 0.018762014609765475
+    },
+    {
+      "threshold": 0.99,
+      "not_found_NEU": 0.0,
+      "not_found_GC10": 0.11046511627906977,
+      "not_found_Severstal": 0.17670682730923695,
+      "false_alarms": 0.012429378531073447,
+      "false_alarms_GC10_tiles": 0.01572472126105344
+    },
+    {
+      "threshold": 0.995,
+      "not_found_NEU": 0.0,
+      "not_found_GC10": 0.15406976744186046,
+      "not_found_Severstal": 0.22389558232931728,
+      "false_alarms": 0.010169491525423728,
+      "false_alarms_GC10_tiles": 0.012610534409842368
+    },
+    {
+      "threshold": 0.998,
+      "not_found_NEU": 0.003703703703703704,
+      "not_found_GC10": 0.20348837209302326,
+      "not_found_Severstal": 0.3032128514056225,
+      "false_alarms": 0.004519774011299435,
+      "false_alarms_GC10_tiles": 0.009304113802383699
+    },
+    {
+      "threshold": 0.999,
+      "not_found_NEU": 0.007407407407407408,
+      "not_found_GC10": 0.26453488372093026,
+      "not_found_Severstal": 0.35240963855421686,
+      "false_alarms": 0.004519774011299435,
+      "false_alarms_GC10_tiles": 0.007650903498654364
+    }
+  ],
+  "test_images": {
+    "threshold": 0.85,
+    "defect_images": {
+      "GC10": {
+        "images": 350,
+        "missed": 0.0,
+        "found_on_defect": 1.0
+      },
+      "NEU": {
+        "images": 269,
+        "missed": 0.0,
+        "found_on_defect": 1.0
+      },
+      "Severstal": {
+        "images": 1009,
+        "missed": 0.031714568880079286,
+        "found_on_defect": 0.9653121902874133
+      },
+      "all": {
+        "images": 1628,
+        "missed": 0.019656019656019656,
+        "found_on_defect": 0.9785012285012284
+      }
+    },
+    "clean_images": {
+      "images": 886,
+      "false_alarms": 0.040632054176072234
+    },
+    "clean_tiles": {
+      "GC10": {
+        "tiles": 26318,
+        "false_alarms": 0.034349114674367354
+      },
+      "Severstal": {
+        "tiles": 17793,
+        "false_alarms": 0.012814027988534817
+      }
+    },
+    "by_kind": {
+      "GC10/crack": {
+        "images": 5,
+        "missed": 0.0,
+        "found_on_defect": 1.0
+      },
+      "GC10/crescent_gap": {
+        "images": 48,
+        "missed": 0.0,
+        "found_on_defect": 1.0
+      },
+      "GC10/hole": {
+        "images": 50,
+        "missed": 0.0,
+        "found_on_defect": 1.0
+      },
+      "GC10/inclusion": {
+        "images": 22,
+        "missed": 0.0,
+        "found_on_defect": 1.0
+      },
+      "GC10/pitted_surface": {
+        "images": 7,
+        "missed": 0.0,
+        "found_on_defect": 1.0
+      },
+      "GC10/stain": {
+        "images": 203,
+        "missed": 0.0,
+        "found_on_defect": 1.0
+      },
+      "GC10/waist_folding": {
+        "images": 20,
+        "missed": 0.0,
+        "found_on_defect": 1.0
+      },
+      "GC10/weld_line": {
+        "images": 75,
+        "missed": 0.0,
+        "found_on_defect": 1.0
+      },
+      "NEU/crack": {
+        "images": 46,
+        "missed": 0.0,
+        "found_on_defect": 1.0
+      },
+      "NEU/inclusion": {
+        "images": 59,
+        "missed": 0.0,
+        "found_on_defect": 1.0
+      },
+      "NEU/oxide_scale": {
+        "images": 44,
+        "missed": 0.0,
+        "found_on_defect": 1.0
+      },
+      "NEU/pitted_surface": {
+        "images": 44,
+        "missed": 0.0,
+        "found_on_defect": 1.0
+      },
+      "NEU/scratch": {
+        "images": 47,
+        "missed": 0.0,
+        "found_on_defect": 1.0
+      },
+      "NEU/stain": {
+        "images": 47,
+        "missed": 0.0,
+        "found_on_defect": 1.0
+      },
+      "Severstal/class_1": {
+        "images": 138,
+        "missed": 0.007246376811594203,
+        "found_on_defect": 0.9927536231884058
+      },
+      "Severstal/class_2": {
+        "images": 41,
+        "missed": 0.024390243902439025,
+        "found_on_defect": 0.975609756097561
+      },
+      "Severstal/class_3": {
+        "images": 778,
+        "missed": 0.037275064267352186,
+        "found_on_defect": 0.9485861182519281
+      },
+      "Severstal/class_4": {
+        "images": 123,
+        "missed": 0.008130081300813009,
+        "found_on_defect": 0.991869918699187
+      }
+    }
+  },
+  "test_tiles": {
+    "all": {
+      "tiles": 12917,
+      "accuracy": 0.9137570643338236,
+      "precision": 0.961674789543642,
+      "recall": 0.8218477849299508,
+      "auc": 0.9787132510928492
+    },
+    "GC10": {
+      "tiles": 4396,
+      "accuracy": 0.8746587807097361,
+      "precision": 0.95656836461126,
+      "recall": 0.7914818101153505,
+      "auc": 0.9514103778157226
+    },
+    "NEU": {
+      "tiles": 269,
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "auc": null
+    },
+    "Severstal": {
+      "tiles": 8252,
+      "accuracy": 0.9317741153659719,
+      "precision": 0.9613445378151261,
+      "recall": 0.8292859731786879,
+      "auc": 0.9867975894985658
+    }
+  }
+}
