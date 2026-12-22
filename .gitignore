@@ -33,3 +33,9 @@ __pycache__/
 
 # Docker: секреты (ключи) не хранятся в репозитории
 deploy/secrets/
+
+# Проба с квадратами: нарезанные данные, картинки для просмотра, промежуточные файлы обучения
+# (итоговые tiles.onnx и metrics.json в git попадают)
+training/tiles/data/
+training/tiles/preview/
+training/tiles/output/
