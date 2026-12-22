@@ -1,0 +1,85 @@
+.error {
+    color: #c62828;
+}
+
+.hint {
+    color: gray;
+}
+
+.filters {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 12px;
+}
+
+.totals {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+}
+
+.totals mat-card {
+    padding: 16px;
+}
+
+.number {
+    font-size: 32px;
+    line-height: 1.3;
+}
+
+h2 {
+    margin-top: 32px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    padding: 10px 16px;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+}
+
+.value {
+    text-align: right;
+    white-space: nowrap;
+}
+
+.chart {
+    width: 45%;
+}
+
+.bar {
+    display: flex;
+    gap: 2px;
+    height: 16px;
+    border-radius: 0 4px 4px 0;
+    overflow: hidden;
+}
+
+.mark {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    margin-right: 6px;
+    border-radius: 2px;
+}
+
+.defects {
+    background: #00696e;
+}
+
+.rejected {
+    background: #c62828;
+}
+
+.awaiting {
+    background: #f9a825;
+}
+
+.accepted {
+    background: #2e7d32;
+}

@@ -53,11 +53,9 @@ namespace SteelAnalyze.Services
 
         public List<InspectionDto> GetAll(DateTime? from, DateTime? to, int? defectClassId, Verdict? verdict)
         {
-            var query = WithDetails();
-            if (from != null) query = query.Where(i => i.InspectedAt >= from);
-            if (to != null) query = query.Where(i => i.InspectedAt < to.Value.Date.AddDays(1));
+            var query = WithDetails().InPeriod(from, to);
             if (defectClassId != null) query = query.Where(i => i.PredictedClassId == defectClassId);
-            if (verdict != null) query = query.Where(i => i.Verdict == verdict);
+            if (verdict != null) query = query.Where(i => (i.FinalVerdict ?? i.Verdict) == verdict);
 
             return query.OrderByDescending(i => i.InspectedAt).AsEnumerable().Select(InspectionDto.From).ToList();
         }

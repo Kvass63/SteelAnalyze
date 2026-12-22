@@ -1,3 +1,4 @@
+using System.ComponentModel.DataAnnotations;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using SteelAnalyze.Auth;
@@ -23,8 +24,8 @@ namespace SteelAnalyze.Controllers
             Ok(_analytics.GetDefectsByClass(from, to));
 
         [HttpGet("verdicts-by-day")]
-        public ActionResult<IEnumerable<VerdictsByDayRow>> GetVerdictsByDay(DateTime? from, DateTime? to) =>
-            Ok(_analytics.GetVerdictsByDay(from, to));
+        public ActionResult<IEnumerable<VerdictsByDayRow>> GetVerdictsByDay(DateTime? from, DateTime? to, [Range(-840, 840)] int utcOffsetMinutes = 0) =>
+            Ok(_analytics.GetVerdictsByDay(from, to, utcOffsetMinutes));
 
         [HttpGet("reference-coverage")]
         [Authorize(Roles = Roles.Admin)]

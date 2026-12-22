@@ -1,0 +1,140 @@
+<h1>Отчёты</h1>
+
+<form class="filters" (ngSubmit)="load()">
+    <mat-form-field>
+        <mat-label>С даты</mat-label>
+        <input matInput type="date" name="from" [(ngModel)]="from">
+    </mat-form-field>
+
+    <mat-form-field>
+        <mat-label>По дату</mat-label>
+        <input matInput type="date" name="to" [(ngModel)]="to">
+    </mat-form-field>
+
+    <button mat-flat-button type="submit" [disabled]="loading()">Показать</button>
+    <button mat-button type="button" [disabled]="loading()" (click)="reset()">За всё время</button>
+</form>
+
+@if (error()) {
+    <p class="error">{{ error() }}</p>
+}
+
+@if (loading()) {
+    <p>Загрузка...</p>
+} @else if (days().length === 0 && !error()) {
+    <p>За этот период проверок не было</p>
+} @else if (days().length > 0) {
+    <div class="totals">
+        <mat-card>
+            <span class="number">{{ totals().total }}</span>
+            <span>Всего проверок</span>
+        </mat-card>
+        <mat-card>
+            <span class="number">{{ totals().rejected }}</span>
+            <span><i class="mark rejected"></i>Брак</span>
+        </mat-card>
+        <mat-card>
+            <span class="number">{{ totals().awaiting }}</span>
+            <span><i class="mark awaiting"></i>Ждут ручной проверки</span>
+        </mat-card>
+        <mat-card>
+            <span class="number">{{ totals().accepted }}</span>
+            <span><i class="mark accepted"></i>Годен с замечанием</span>
+        </mat-card>
+    </div>
+
+    <h2>Дефекты по видам</h2>
+    <table>
+        <tr>
+            <th>Дефект</th>
+            <th class="chart"></th>
+            <th class="value">Проверок</th>
+            <th class="value">Доля</th>
+        </tr>
+        @for (row of defects(); track row.defectClassId) {
+            <tr>
+                <td>{{ row.name }}</td>
+                <td class="chart">
+                    <div class="bar defects" [style.width.%]="row.count / maxDefects * 100"></div>
+                </td>
+                <td class="value">{{ row.count }}</td>
+                <td class="value">{{ (row.share * 100).toFixed(1) }} %</td>
+            </tr>
+        }
+    </table>
+
+    <h2>Вердикты по дням</h2>
+    <table>
+        <tr>
+            <th>Дата</th>
+            <th class="chart"></th>
+            <th class="value">Всего</th>
+            <th class="value"><i class="mark rejected"></i>Брак</th>
+            <th class="value"><i class="mark awaiting"></i>Ждут проверки</th>
+            <th class="value"><i class="mark accepted"></i>Годен</th>
+        </tr>
+        @for (row of days(); track row.date) {
+            <tr>
+                <td>{{ row.date | date: 'dd.MM.yyyy' }}</td>
+                <td class="chart">
+                    <div class="bar" [style.width.%]="row.total / maxDay * 100">
+                        @if (row.rejected) {
+                            <div class="rejected" [style.flex-grow]="row.rejected"></div>
+                        }
+                        @if (row.awaitingReview) {
+                            <div class="awaiting" [style.flex-grow]="row.awaitingReview"></div>
+                        }
+                        @if (row.acceptedWithRemark) {
+                            <div class="accepted" [style.flex-grow]="row.acceptedWithRemark"></div>
+                        }
+                    </div>
+                </td>
+                <td class="value">{{ row.total }}</td>
+                <td class="value">{{ row.rejected }}</td>
+                <td class="value">{{ row.awaitingReview }}</td>
+                <td class="value">{{ row.acceptedWithRemark }}</td>
+            </tr>
+        }
+    </table>
+
+    <h2>Работа операторов</h2>
+    <table>
+        <tr>
+            <th>Оператор</th>
+            <th class="value">Проверок</th>
+            <th class="value">Брак</th>
+            <th class="value">Ждут проверки</th>
+            <th class="value">Критических дефектов</th>
+        </tr>
+        @for (row of operators(); track row.userId) {
+            <tr>
+                <td>{{ row.username }}</td>
+                <td class="value">{{ row.total }}</td>
+                <td class="value">{{ row.rejected }}</td>
+                <td class="value">{{ row.awaitingReview }}</td>
+                <td class="value">{{ row.criticalDefects }}</td>
+            </tr>
+        }
+    </table>
+}
+
+@if (coverage().length > 0) {
+    <h2>База эталонов</h2>
+    <p class="hint">За всё время, от выбранного периода не зависит.</p>
+    <table>
+        <tr>
+            <th>Класс</th>
+            <th class="value">Эталонов</th>
+            <th class="value">Проверок</th>
+            <th class="value">Среднее сходство</th>
+        </tr>
+        @for (row of coverage(); track row.defectClassId) {
+            <tr>
+                <td>{{ row.name }}</td>
+                <td class="value">{{ row.referenceCount }}</td>
+                <td class="value">{{ row.inspectionCount }}</td>
+                <td class="value">{{ row.averageSimilarity === null ? '—' : (row.averageSimilarity * 100).toFixed(1) + ' %' }}</td>
+            </tr>
+        }
+    </table>
+}

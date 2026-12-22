@@ -15,7 +15,7 @@ namespace SteelAnalyze.Services
 
         public List<DefectsByClassRow> GetDefectsByClass(DateTime? from, DateTime? to)
         {
-            var inspections = FilterByPeriod(from, to);
+            var inspections = _db.Inspections.InPeriod(from, to);
             var total = inspections.Count();
 
             var rows = (from inspection in inspections
@@ -45,9 +45,9 @@ namespace SteelAnalyze.Services
             }).ToList();
         }
 
-        public List<VerdictsByDayRow> GetVerdictsByDay(DateTime? from, DateTime? to) =>
-            FilterByPeriod(from, to)
-                .GroupBy(i => i.InspectedAt.Date)
+        public List<VerdictsByDayRow> GetVerdictsByDay(DateTime? from, DateTime? to, int utcOffsetMinutes = 0) =>
+            _db.Inspections.InPeriod(from, to)
+                .GroupBy(i => i.InspectedAt.AddMinutes(utcOffsetMinutes).Date)
                 .Select(g => new VerdictsByDayRow
                 {
                     Date = g.Key,
@@ -78,7 +78,7 @@ namespace SteelAnalyze.Services
 
         public List<OperatorActivityRow> GetOperatorActivity(DateTime? from, DateTime? to)
         {
-            var inspections = FilterByPeriod(from, to);
+            var inspections = _db.Inspections.InPeriod(from, to);
 
             return (from inspection in inspections
                     join user in _db.Users on inspection.OperatorId equals user.Id
@@ -96,14 +96,6 @@ namespace SteelAnalyze.Services
                         CriticalDefects = g.Count(x => x.SeverityLevel >= DefectClass.CriticalSeverity),
                         AverageSimilarity = g.Average(x => x.inspection.Similarity)
                     }).ToList();
-        }
-
-        private IQueryable<Inspection> FilterByPeriod(DateTime? from, DateTime? to)
-        {
-            IQueryable<Inspection> query = _db.Inspections;
-            if (from != null) query = query.Where(i => i.InspectedAt >= from);
-            if (to != null) query = query.Where(i => i.InspectedAt < to.Value.Date.AddDays(1));
-            return query;
         }
     }
 }

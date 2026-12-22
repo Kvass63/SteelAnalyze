@@ -1,5 +1,40 @@
 <h1>Журнал проверок</h1>
 
+<form class="filters" (ngSubmit)="load()">
+    <mat-form-field>
+        <mat-label>С даты</mat-label>
+        <input matInput type="date" name="from" [(ngModel)]="from">
+    </mat-form-field>
+
+    <mat-form-field>
+        <mat-label>По дату</mat-label>
+        <input matInput type="date" name="to" [(ngModel)]="to">
+    </mat-form-field>
+
+    <mat-form-field>
+        <mat-label>Дефект</mat-label>
+        <mat-select name="defectClassId" [(ngModel)]="defectClassId">
+            <mat-option value="">Все</mat-option>
+            @for (item of classes(); track item.id) {
+                <mat-option [value]="item.id">{{ item.name }}</mat-option>
+            }
+        </mat-select>
+    </mat-form-field>
+
+    <mat-form-field>
+        <mat-label>Вердикт</mat-label>
+        <mat-select name="verdict" [(ngModel)]="verdict">
+            <mat-option value="">Все</mat-option>
+            <mat-option value="Rejected">Брак</mat-option>
+            <mat-option value="AcceptedWithRemark">Годен с замечанием</mat-option>
+            <mat-option value="ManualReview">На ручную проверку</mat-option>
+        </mat-select>
+    </mat-form-field>
+
+    <button mat-flat-button type="submit" [disabled]="loading()">Показать</button>
+    <button mat-button type="button" [disabled]="loading()" (click)="reset()">Сбросить</button>
+</form>
+
 @if (error()) {
     <p class="error">{{ error() }}</p>
 }
@@ -7,8 +42,9 @@
 @if (loading()) {
     <p>Загрузка...</p>
 } @else if (inspections().length === 0 && !error()) {
-    <p>Проверок не было</p>
+    <p>Записей не найдено</p>
 } @else if (inspections().length > 0) {
+    <p class="hint">Записей: {{ inspections().length }}</p>
     <table>
         <tr>
             <th>Дата и время</th>
@@ -18,19 +54,22 @@
             <th>Сходство</th>
             <th>Вердикт</th>
             <th>Оператор</th>
+            <th></th>
         </tr>
 
         @for (item of inspections(); track item.id) {
+            @let verdict = item.finalVerdict ?? item.verdict;
             <tr>
                 <td>{{ item.inspectedAt | date: 'dd.MM.yyyy HH:mm' }}</td>
                 <td>{{ item.originalFileName }}</td>
                 <td>{{ item.predictedClassName }}</td>
                 <td [class.red]="item.severityLevel >= 8">{{ item.severityLevel }}</td>
                 <td>{{ (item.similarity * 100).toFixed(1) }} %</td>
-                <td [class.green]="item.verdict === 'AcceptedWithRemark'" [class.yellow]="item.verdict === 'ManualReview'" [class.red]="item.verdict === 'Rejected'">
-                    {{ api.verdictText(item.verdict) }}
+                <td [class.green]="verdict === 'AcceptedWithRemark'" [class.yellow]="verdict === 'ManualReview'" [class.red]="verdict === 'Rejected'">
+                    {{ api.verdictText(verdict) }}
                 </td>
                 <td>{{ item.operator }}</td>
+                <td><a mat-button routerLink="/inspections/{{ item.id }}">Открыть</a></td>
             </tr>
         }
     </table>

@@ -2,6 +2,17 @@
     color: #c62828;
 }
 
+.hint {
+    color: gray;
+}
+
+.filters {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 12px;
+}
+
 table {
     width: 100%;
     border-collapse: collapse;

@@ -2,6 +2,8 @@ import { Routes } from '@angular/router';
 import { Login } from './pages/login/login';
 import { Inspect } from './pages/inspect/inspect';
 import { Inspections } from './pages/inspections/inspections';
+import { InspectionCard } from './pages/inspection-card/inspection-card';
+import { Reports } from './pages/reports/reports';
 import { Classes } from './pages/classes/classes';
 import { ClassForm } from './pages/class-form/class-form';
 import { NotFound } from './pages/not-found/not-found';
@@ -12,6 +14,8 @@ export const routes: Routes = [
     { path: 'login', component: Login },
     { path: 'inspect', component: Inspect, canActivate: [authGuard] },
     { path: 'inspections', component: Inspections, canActivate: [authGuard] },
+    { path: 'inspections/:id', component: InspectionCard, canActivate: [authGuard] },
+    { path: 'reports', component: Reports, canActivate: [authGuard] },
     { path: 'classes', component: Classes, canActivate: [authGuard] },
     { path: 'classes/new', component: ClassForm, canActivate: [authGuard] },
     { path: 'classes/:id/edit', component: ClassForm, canActivate: [authGuard] },

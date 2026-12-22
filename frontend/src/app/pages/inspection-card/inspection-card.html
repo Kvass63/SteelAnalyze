@@ -1,0 +1,99 @@
+<div class="page">
+    <a mat-button routerLink="/inspections">← К журналу</a>
+    <h1>Запись № {{ id }}</h1>
+
+    @if (error()) {
+        <p class="error">{{ error() }}</p>
+    }
+
+    @if (item(); as r) {
+        <div class="columns">
+            <mat-card>
+                <mat-card-header>
+                    <mat-card-title>Снимок</mat-card-title>
+                </mat-card-header>
+                <mat-card-content>
+                    @if (imageUrl()) {
+                        <img class="photo" [src]="imageUrl()" alt="Снимок поверхности">
+                    } @else if (imageError()) {
+                        <p class="error">Не удалось загрузить снимок</p>
+                    } @else {
+                        <p class="hint">Загрузка снимка...</p>
+                    }
+                    <p class="hint">{{ r.originalFileName }}</p>
+                </mat-card-content>
+            </mat-card>
+
+            <mat-card>
+                <mat-card-header>
+                    <mat-card-title>Результат</mat-card-title>
+                </mat-card-header>
+                <mat-card-content>
+                    <p>Вердикт системы: <b [class]="r.verdict">{{ api.verdictText(r.verdict) }}</b></p>
+                    <p>Дефект: <b>{{ r.predictedClassName }}</b> ({{ r.predictedClassCode }})</p>
+                    <p>Опасность: {{ r.severityLevel }} из 10</p>
+                    <p>Сходство с эталоном: {{ (r.similarity * 100).toFixed(1) }} %</p>
+                    <p>Голосов соседей: {{ r.neighborVotes }} из 5</p>
+                    <p>Зона: {{ api.zoneText(r.zone) }}</p>
+                    <p class="hint">{{ r.inspectedAt | date: 'dd.MM.yyyy HH:mm' }}, оператор {{ r.operator }}</p>
+                </mat-card-content>
+            </mat-card>
+
+            <mat-card>
+                <mat-card-header>
+                    <mat-card-title>Похожие эталоны</mat-card-title>
+                </mat-card-header>
+                <mat-card-content>
+                    <table>
+                        <tr>
+                            <th>№</th>
+                            <th>Дефект</th>
+                            <th>Сходство</th>
+                        </tr>
+                        @for (n of r.neighbors; track n.rank) {
+                            <tr>
+                                <td>{{ n.rank }}</td>
+                                <td>{{ n.defectClassName }}</td>
+                                <td>{{ (n.similarity * 100).toFixed(1) }} %</td>
+                            </tr>
+                        }
+                    </table>
+                </mat-card-content>
+            </mat-card>
+
+            <mat-card>
+                <mat-card-header>
+                    <mat-card-title>Ручная проверка</mat-card-title>
+                </mat-card-header>
+                <mat-card-content>
+                    @if (r.finalVerdict) {
+                        <p>Решение: <b [class]="r.finalVerdict">{{ api.verdictText(r.finalVerdict) }}</b></p>
+                        <p>Проверил: {{ r.reviewedBy }}</p>
+                        @if (r.reviewComment) {
+                            <p>Комментарий: {{ r.reviewComment }}</p>
+                        }
+                    } @else if (!r.awaitsReview) {
+                        <p class="hint">Не требуется: система приняла решение сама.</p>
+                    } @else if (auth.isAdmin()) {
+                        <mat-form-field class="comment">
+                            <mat-label>Комментарий (необязательно)</mat-label>
+                            <textarea matInput [(ngModel)]="comment" rows="3"></textarea>
+                        </mat-form-field>
+                        <div class="buttons">
+                            <button mat-flat-button [disabled]="sending()" (click)="review('AcceptedWithRemark')">Годен с замечанием</button>
+                            <button mat-stroked-button [disabled]="sending()" (click)="review('Rejected')">Брак</button>
+                        </div>
+                    } @else {
+                        <p class="hint">Ждёт решения администратора.</p>
+                    }
+                </mat-card-content>
+            </mat-card>
+        </div>
+
+        @if (auth.isAdmin()) {
+            <button mat-button class="error" [disabled]="sending()" (click)="deleteItem()">Удалить запись</button>
+        }
+    } @else if (!error()) {
+        <p>Загрузка...</p>
+    }
+</div>
