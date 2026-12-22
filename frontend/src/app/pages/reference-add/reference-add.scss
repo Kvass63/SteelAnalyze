@@ -1,0 +1,31 @@
+.page {
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.columns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    align-items: start;
+}
+
+@media (max-width: 800px) {
+    .columns {
+        grid-template-columns: 1fr;
+    }
+}
+
+.field {
+    width: 100%;
+    margin: 16px 0;
+}
+
+.hint {
+    color: gray;
+}
+
+.error {
+    color: #c62828;
+    overflow-wrap: anywhere;
+}

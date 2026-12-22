@@ -54,7 +54,7 @@ namespace SteelAnalyze.Dtos
             r.DefectClass!.Code,
             r.DefectClass.Name,
             r.OriginalFileName,
-            r.AddedAt,
+            DateTime.SpecifyKind(r.AddedAt, DateTimeKind.Utc),
             r.AddedBy!.Username);
     }
 

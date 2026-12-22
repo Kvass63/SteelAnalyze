@@ -49,12 +49,20 @@
                             <th>№</th>
                             <th>Дефект</th>
                             <th>Сходство</th>
+                            <th></th>
                         </tr>
                         @for (n of r.neighbors; track n.rank) {
                             <tr>
                                 <td>{{ n.rank }}</td>
                                 <td>{{ n.defectClassName }}</td>
                                 <td>{{ (n.similarity * 100).toFixed(1) }} %</td>
+                                <td>
+                                    @if (n.referenceSampleId) {
+                                        <a mat-button routerLink="/references/{{ n.referenceSampleId }}">Открыть</a>
+                                    } @else {
+                                        <span class="hint">удалён</span>
+                                    }
+                                </td>
                             </tr>
                         }
                     </table>

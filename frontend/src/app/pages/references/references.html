@@ -1,0 +1,56 @@
+<h1>Эталоны</h1>
+
+<p class="hint">Снимки с известным дефектом. Система сравнивает с ними каждый новый снимок.</p>
+
+<div class="filters">
+    <mat-form-field>
+        <mat-label>Класс</mat-label>
+        <mat-select [(ngModel)]="defectClassId" [disabled]="loading()" (selectionChange)="load()">
+            <mat-option value="">Все</mat-option>
+            @for (item of classes(); track item.id) {
+                <mat-option [value]="item.id">{{ item.name }}</mat-option>
+            }
+        </mat-select>
+    </mat-form-field>
+
+    @if (auth.isAdmin()) {
+        <a mat-flat-button class="add" routerLink="/references/new">Добавить эталоны</a>
+    }
+</div>
+
+@if (error()) {
+    <p class="error">{{ error() }}</p>
+}
+
+@if (loading()) {
+    <p>Загрузка...</p>
+} @else if (references().length === 0 && !error()) {
+    <p>Эталонов не найдено</p>
+} @else if (references().length > 0) {
+    <p class="hint">Эталонов: {{ references().length }}, сначала новые</p>
+    <table>
+        <tr>
+            <th>№</th>
+            <th>Файл</th>
+            <th>Класс</th>
+            <th>Добавлен</th>
+            <th>Кем</th>
+            <th></th>
+        </tr>
+
+        @for (item of references().slice(0, shown()); track item.id) {
+            <tr>
+                <td>{{ item.id }}</td>
+                <td>{{ item.originalFileName }}</td>
+                <td>{{ item.defectClassName }}</td>
+                <td>{{ item.addedAt | date: 'dd.MM.yyyy HH:mm' }}</td>
+                <td>{{ item.addedBy }}</td>
+                <td><a mat-button routerLink="/references/{{ item.id }}">Открыть</a></td>
+            </tr>
+        }
+    </table>
+
+    @if (references().length > shown()) {
+        <button mat-stroked-button class="more" (click)="showMore()">Показать ещё</button>
+    }
+}

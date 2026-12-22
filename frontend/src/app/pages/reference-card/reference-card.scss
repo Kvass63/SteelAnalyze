@@ -1,0 +1,38 @@
+.page {
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.columns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    align-items: start;
+    margin-bottom: 16px;
+}
+
+@media (max-width: 800px) {
+    .columns {
+        grid-template-columns: 1fr;
+    }
+}
+
+.photo {
+    display: block;
+    max-width: 100%;
+    max-height: 420px;
+    margin-top: 16px;
+}
+
+.select {
+    width: 100%;
+    margin-top: 16px;
+}
+
+.hint {
+    color: gray;
+}
+
+.error {
+    color: #c62828;
+}

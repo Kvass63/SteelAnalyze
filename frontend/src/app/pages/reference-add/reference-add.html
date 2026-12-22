@@ -1,0 +1,66 @@
+<div class="page">
+    <a mat-button routerLink="/references">← К эталонам</a>
+    <h1>Добавление эталонов</h1>
+
+    <div class="columns">
+        <mat-card>
+            <mat-card-header>
+                <mat-card-title>Один снимок</mat-card-title>
+            </mat-card-header>
+            <mat-card-content>
+                <p>JPG, PNG или BMP, не больше 10 МБ.</p>
+                <input type="file" accept=".jpg,.jpeg,.png,.bmp" (change)="onFileSelected($event)">
+
+                <mat-form-field class="field">
+                    <mat-label>Класс</mat-label>
+                    <mat-select [(ngModel)]="defectClassId">
+                        @for (item of classes(); track item.id) {
+                            <mat-option [value]="item.id">{{ item.name }}</mat-option>
+                        }
+                    </mat-select>
+                </mat-form-field>
+
+                @if (error()) {
+                    <p class="error">{{ error() }}</p>
+                }
+                <button mat-flat-button [disabled]="!file || !defectClassId || sending()" (click)="send()">
+                    {{ sending() ? 'Добавляем...' : 'Добавить' }}
+                </button>
+            </mat-card-content>
+        </mat-card>
+
+        <mat-card>
+            <mat-card-header>
+                <mat-card-title>Папка со снимками</mat-card-title>
+            </mat-card-header>
+            <mat-card-content>
+                <p>Папка должна лежать на компьютере, где запущен сервер. Внутри — подпапки с кодами классов: crack, scratch и так далее.</p>
+
+                <mat-form-field class="field">
+                    <mat-label>Путь к папке</mat-label>
+                    <input matInput [(ngModel)]="folder">
+                    <mat-hint>Например: D:\dataset\images\train</mat-hint>
+                </mat-form-field>
+
+                @if (importing()) {
+                    <p class="hint">Идёт импорт. Несколько тысяч снимков занимают несколько минут, не закрывайте страницу.</p>
+                }
+                @if (importError()) {
+                    <p class="error">{{ importError() }}</p>
+                }
+                @if (importResult(); as r) {
+                    <p>Добавлено: <b>{{ r.added }}</b>, уже были в базе: {{ r.duplicates }}</p>
+                    @if (r.unknownClasses.length > 0) {
+                        <p class="error">Пропущены папки, для которых нет класса: {{ r.unknownClasses.join(', ') }}</p>
+                    }
+                    @if (r.failedFiles.length > 0) {
+                        <p class="error">Не приняты файлы ({{ r.failedFiles.length }}): {{ r.failedFiles.slice(0, 10).join(', ') }}{{ r.failedFiles.length > 10 ? '…' : '' }}</p>
+                    }
+                }
+                <button mat-flat-button [disabled]="!folder.trim() || importing()" (click)="importFolder()">
+                    {{ importing() ? 'Импортируем...' : 'Импортировать' }}
+                </button>
+            </mat-card-content>
+        </mat-card>
+    </div>
+</div>

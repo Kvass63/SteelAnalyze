@@ -21,6 +21,7 @@ export interface Neighbor {
     rank: number;
     defectClassName: string;
     similarity: number;
+    referenceSampleId: number | null;
 }
 
 export interface Inspection {
@@ -79,6 +80,23 @@ export interface ReferenceCoverageRow {
     referenceCount: number;
     inspectionCount: number;
     averageSimilarity: number | null;
+}
+
+export interface Reference {
+    id: number;
+    defectClassId: number;
+    defectClassCode: string;
+    defectClassName: string;
+    originalFileName: string;
+    addedAt: string;
+    addedBy: string;
+}
+
+export interface ReferenceImportResult {
+    added: number;
+    duplicates: number;
+    unknownClasses: string[];
+    failedFiles: string[];
 }
 
 @Service()
@@ -160,6 +178,43 @@ export class Api {
 
     getReferenceCoverage() {
         return this.http.get<ReferenceCoverageRow[]>('/api/analytics/reference-coverage', this.options());
+    }
+
+    getReferences(defectClassId: string) {
+        const params: Record<string, string> = {};
+
+        if (defectClassId) {
+            params['defectClassId'] = defectClassId;
+        }
+
+        return this.http.get<Reference[]>('/api/references', { ...this.options(), params: params });
+    }
+
+    getReference(id: number) {
+        return this.http.get<Reference>('/api/references/' + id, this.options());
+    }
+
+    getReferenceImage(id: number) {
+        return this.http.get('/api/references/' + id + '/image', { ...this.options(), responseType: 'blob' });
+    }
+
+    createReference(file: File, defectClassId: number) {
+        const form = new FormData();
+        form.append('image', file);
+        form.append('defectClassId', String(defectClassId));
+        return this.http.post<Reference>('/api/references', form, this.options());
+    }
+
+    importReferences(folder: string) {
+        return this.http.post<ReferenceImportResult>('/api/references/import', { folder: folder }, this.options());
+    }
+
+    changeReferenceClass(id: number, defectClassId: number) {
+        return this.http.put<void>('/api/references/' + id, { defectClassId: defectClassId }, this.options());
+    }
+
+    deleteReference(id: number) {
+        return this.http.delete<void>('/api/references/' + id, this.options());
     }
 
     verdictText(verdict: string) {

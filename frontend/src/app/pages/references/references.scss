@@ -1,0 +1,33 @@
+.error {
+    color: #c62828;
+}
+
+.hint {
+    color: gray;
+}
+
+.filters {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 12px;
+}
+
+.add {
+    margin-left: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    padding: 14px 16px;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+}
+
+.more {
+    margin-top: 16px;
+}

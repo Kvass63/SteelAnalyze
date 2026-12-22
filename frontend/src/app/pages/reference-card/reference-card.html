@@ -1,0 +1,56 @@
+<div class="page">
+    <a mat-button routerLink="/references">← К эталонам</a>
+    <h1>Эталон № {{ id }}</h1>
+
+    @if (error()) {
+        <p class="error">{{ error() }}</p>
+    }
+
+    @if (item(); as r) {
+        <div class="columns">
+            <mat-card>
+                <mat-card-header>
+                    <mat-card-title>Снимок</mat-card-title>
+                </mat-card-header>
+                <mat-card-content>
+                    @if (imageUrl()) {
+                        <img class="photo" [src]="imageUrl()" alt="Снимок эталона">
+                    } @else if (imageError()) {
+                        <p class="error">Не удалось загрузить снимок</p>
+                    } @else {
+                        <p class="hint">Загрузка снимка...</p>
+                    }
+                    <p class="hint">{{ r.originalFileName }}</p>
+                </mat-card-content>
+            </mat-card>
+
+            <mat-card>
+                <mat-card-header>
+                    <mat-card-title>Класс дефекта</mat-card-title>
+                </mat-card-header>
+                <mat-card-content>
+                    <p>Сейчас: <b>{{ r.defectClassName }}</b> ({{ r.defectClassCode }})</p>
+                    <p class="hint">Добавлен {{ r.addedAt | date: 'dd.MM.yyyy HH:mm' }}, {{ r.addedBy }}</p>
+
+                    @if (auth.isAdmin()) {
+                        <mat-form-field class="select">
+                            <mat-label>Новый класс</mat-label>
+                            <mat-select [(ngModel)]="defectClassId">
+                                @for (c of classes(); track c.id) {
+                                    <mat-option [value]="c.id">{{ c.name }}</mat-option>
+                                }
+                            </mat-select>
+                        </mat-form-field>
+                        <button mat-flat-button [disabled]="sending() || defectClassId === r.defectClassId" (click)="changeClass()">Сменить класс</button>
+                    }
+                </mat-card-content>
+            </mat-card>
+        </div>
+
+        @if (auth.isAdmin()) {
+            <button mat-button class="error" [disabled]="sending()" (click)="deleteItem()">Удалить эталон</button>
+        }
+    } @else if (!error()) {
+        <p>Загрузка...</p>
+    }
+</div>
