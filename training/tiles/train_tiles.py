@@ -165,6 +165,11 @@ def save_atomically(data: dict, path) -> None:
     temporary.replace(path)
 
 
+def save_metrics(metrics: dict, path) -> None:
+    with open(path, "w", encoding="utf-8") as file:
+        json.dump(metrics, file, ensure_ascii=False, indent=2)
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="Обучение сети «есть ли дефект в квадрате»")
     parser.add_argument("--smoke", action="store_true", help="быстрая проверка на малой части данных")
@@ -256,25 +261,28 @@ def main() -> None:
     print_image_metrics(by_images)
     print_tile_metrics(by_tiles)
 
-    print("\n[5/5] Сохранение модели в ONNX...")
-    export_onnx(best_path, onnx_path)
-    seconds = measure_speed(onnx_path)
+    # Показатели записываются до перевода в ONNX: если он не удастся, они не потеряются
+    metrics = {
+        "trained_at": datetime.now().isoformat(timespec="seconds"),
+        "smoke_run": args.smoke,
+        "device": torch.cuda.get_device_name(0) if device.type == "cuda" else "cpu",
+        "torch_version": torch.__version__,
+        "epochs": epochs,
+        "training_minutes": round(spent / 60, 1),
+        "threshold": threshold,
+        "onnx_max_difference": None,
+        "cpu_seconds_2048x1000": None,
+        "history": history,
+        "val_thresholds": table,
+        "test_images": by_images,
+        "test_tiles": by_tiles,
+    }
+    save_metrics(metrics, metrics_path)
 
-    with open(metrics_path, "w", encoding="utf-8") as file:
-        json.dump({
-            "trained_at": datetime.now().isoformat(timespec="seconds"),
-            "smoke_run": args.smoke,
-            "device": torch.cuda.get_device_name(0) if device.type == "cuda" else "cpu",
-            "torch_version": torch.__version__,
-            "epochs": epochs,
-            "training_minutes": round(spent / 60, 1),
-            "threshold": threshold,
-            "cpu_seconds_2048x1000": round(seconds, 2),
-            "history": history,
-            "val_thresholds": table,
-            "test_images": by_images,
-            "test_tiles": by_tiles,
-        }, file, ensure_ascii=False, indent=2)
+    print("\n[5/5] Сохранение модели в ONNX...")
+    metrics["onnx_max_difference"] = export_onnx(best_path, onnx_path, threshold)
+    metrics["cpu_seconds_2048x1000"] = round(measure_speed(onnx_path), 2)
+    save_metrics(metrics, metrics_path)
 
     print(f"\nГотово. Модель: {onnx_path}, показатели: {metrics_path}")
     if args.smoke:
